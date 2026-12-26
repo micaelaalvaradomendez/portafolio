@@ -71,6 +71,7 @@
             <div class="d-flex flex-wrap gap-2 mt-4">
                 <a href="../docs/centinela-documento-final.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary-glow"><i class="fas fa-file-pdf me-2"></i>Documento final</a>
                 <a href="../docs/articulo-project-manager-era-ia.pdf" target="_blank" rel="noopener noreferrer" class="btn-secondary-glass"><i class="fas fa-newspaper me-2"></i>Mi artículo sobre PM e IA</a>
+                <a href="https://github.com/micaelaalvaradomendez/centinela" target="_blank" rel="noopener noreferrer" class="btn-secondary-glass"><i class="fab fa-github me-2"></i>Repositorio de gestión</a>
             </div>
         </div>
     </header>
@@ -155,7 +156,7 @@
                     <div class="col-md-6 col-lg-4">
                         <div class="mockup-preview-card">
                             <h6><i class="fas fa-shield-halved"></i>Calidad y riesgos</h6>
-                            <p class="small text-secondary mb-0">Escribí por adelantado las pruebas de aceptación de cada etapa, hice dos auditorías de seguridad y seguí cada corrección desde su causa hasta el cierre.</p>
+                            <p class="small text-secondary mb-0">Construí el repositorio orquestador: pruebas de aceptación independientes, entorno Docker con simulador de Proxmox e integración continua. También hice dos auditorías de seguridad.</p>
                         </div>
                     </div>
                     <div class="col-md-6 col-lg-4">
@@ -306,7 +307,7 @@
                     </div>
                 </div>
                 <h4 class="text-light mb-3">El tablero informa; la prueba decide</h4>
-                <p class="text-secondary">Las pruebas de aceptación vivían en un repositorio aparte, fuera del alcance de quienes escribían el código. Ese repositorio fijaba el commit exacto de cada componente y solo avanzaba a una combinación verificada.</p>
+                <p class="text-secondary">Las pruebas de aceptación vivían en <a href="https://github.com/micaelaalvaradomendez/centinela" target="_blank" rel="noopener noreferrer">un repositorio aparte</a>, fuera del alcance de quienes escribían el código. Ese repositorio fijaba el commit exacto de cada componente y solo avanzaba a una combinación verificada.</p>
                 <div class="diagram-box my-4">
 <pre class="mermaid">
 flowchart LR
@@ -341,6 +342,21 @@ flowchart LR
                         </div>
                     </div>
                 </div>
+                <h5 class="text-light mt-4 mb-2" id="trazabilidad">Una tarea real, del plan al cierre</h5>
+                <p class="text-secondary">Así se siguió el borrado de instancias, una de las operaciones más delicadas del sistema:</p>
+                <div class="table-responsive">
+                    <table class="table analysis-table mb-3">
+                        <thead><tr><th>Fecha</th><th>Paso</th><th>Qué pasó</th><th>Registro</th></tr></thead>
+                        <tbody>
+                            <tr><td>22/09</td><td>Tarea planificada</td><td>Eliminar una instancia: 2 horas estimadas, dependencias y criterio de cierre. Solo se puede borrar con la instancia apagada.</td><td>BAC-24B</td></tr>
+                            <tr><td>01/10</td><td>Regla acordada</td><td>El equipo definió un código de error para cada situación, así la pantalla podía mostrar el mensaje correcto. La tarea se ajustó a esa regla.</td><td>Decisión D2</td></tr>
+                            <tr><td>05/10</td><td>Primer corte: no cumple</td><td>Los permisos funcionaban, pero el sistema no avisaba cuándo terminaba el borrado y usaba un código de error distinto del acordado. Se abrió una corrección de 1,5 horas con la causa exacta.</td><td>FIX-49, sobre <code>e1f2df4</code></td></tr>
+                            <tr><td>05/10</td><td>Segundo corte: avance parcial</td><td>El aviso de finalización ya funcionaba. El código de error seguía mal, así que la tarea no se cerró.</td><td><code>0850ec7</code></td></tr>
+                            <tr><td>06/10</td><td>Cierre verificado</td><td>La prueba de aceptación pasó completa. La tarea y su corrección se cerraron con el commit certificado.</td><td><code>59148b1</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-secondary mb-0">El segundo corte es el que más importa: casi todo funcionaba, pero cerrar la tarea habría trasladado el problema al frontend.</p>
                 <p class="small mt-3 mb-0"><a href="../docs/centinela-documento-final.pdf#page=77" target="_blank" rel="noopener noreferrer">Estrategia de calidad en el documento final (p. 77)</a></p>
 
             </div>

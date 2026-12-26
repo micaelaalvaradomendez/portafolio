@@ -51,7 +51,7 @@
                 Triage Forense de Alertas, Desmontaje de Falsos Positivos & Calibración de Detectores
             </h1>
             <p class="hero-subtitle text-start m-0" style="max-width: 900px;">
-                Análisis cuantitativo de incidentes en plataforma web de soporte: descubrimiento de una campaña multi-vector avanzada subclasificada como fuerza bruta lenta, reevaluación de un reporte externo sobre PHP2Shell (CVSS 9.2), mitigación de falsos positivos masivos en XSS/SMTP y diseño de detectores pasivos desacoplados en Go y PostgreSQL.
+                Triage de 21 alertas en una plataforma web: qué era ruido, qué era real y qué no se podía afirmar. Incluye una actividad no autorizada de 13 días que figuraba como simples intentos de login, la investigación de orígenes con fuentes públicas y un dictamen propio que tuve que corregir.
             </p>
         </div>
     </header>
@@ -69,36 +69,36 @@
                 </div>
                 <h4 class="text-light mb-3">La Realidad Operativa: Separar Señal de Ruido</h4>
                 <p class="text-secondary">
-                    En infraestructuras corporativas con aplicaciones web legacy (LAMP), la falta de parches inmediatos de fabricante exige implementar <strong>controles compensatorios basados en detectores pasivos</strong>. Sin embargo, un motor de detección teórico sin calibración contextual satura a los analistas de seguridad con falsas alarmas, ocultando incidentes críticos.
+                    Los <strong>detectores pasivos</strong> buscan señales de ataque en los registros sin intervenir en la aplicación. Sin calibración, saturan a quien los analiza con falsas alarmas y terminan ocultando los incidentes importantes.
                 </p>
                 <p class="text-secondary">
-                    Durante la operación sobre una plataforma web de soporte corporativo, el sistema de auditoría registró <strong>21 alertas agregadas de 8 tipos distintos</strong>. El triage forense no se limitó a "cerrar tickets": desmanteló falsos positivos masivos, identificó que un grupo de intentos lentos de login correspondía en realidad a una <strong>campaña coordinada multi-vector de 13 días</strong> y contrastó un reporte externo de caja negra con los avisos oficiales de PHP, lo que obligó a corregir el dictamen inicial.
+                    El sistema de auditoría de una plataforma web agrupó los eventos en <strong>21 alertas de distintos tipos</strong>. El triage separó los falsos positivos, mostró que unos intentos lentos de login eran parte de una <strong>actividad no autorizada de 13 días con varias técnicas</strong> y contrastó un reporte de caja negra con los avisos oficiales de PHP, lo que obligó a corregir el dictamen inicial.
                 </p>
 
                 <!-- Tarjetas KPI de Impacto -->
                 <div class="row g-3 my-2">
                     <div class="col-md-3 col-6">
                         <div class="p-3 rounded-3 text-center" style="background: var(--bg-subtle); border: 1px solid var(--border-light);">
-                            <div class="display-6 fw-bold text-success mb-1">-88%</div>
-                            <div class="text-secondary small">Ruido filtrado en detección XSS (Fix MIME `cid:`)</div>
+                            <div class="display-6 fw-bold text-success mb-1">88%</div>
+                            <div class="text-secondary small">De las alertas de XSS eran imágenes de correo (<code>cid:</code>) y se filtran</div>
                         </div>
                     </div>
                     <div class="col-md-3 col-6">
                         <div class="p-3 rounded-3 text-center" style="background: var(--bg-subtle); border: 1px solid var(--border-light);">
                             <div class="display-6 fw-bold text-cyan mb-1" style="color: var(--color-galaxy-cyan);">13 Días</div>
-                            <div class="text-secondary small">Campaña multi-vector de reconocimiento aislada</div>
+                            <div class="text-secondary small">De actividad que figuraba como intentos de login</div>
                         </div>
                     </div>
                     <div class="col-md-3 col-6">
                         <div class="p-3 rounded-3 text-center" style="background: var(--bg-subtle); border: 1px solid var(--border-light);">
-                            <div class="display-6 fw-bold text-purple mb-1" style="color: var(--violet-primary);">CVSS 9.2</div>
-                            <div class="text-secondary small">PHP2Shell: dictamen corregido con los avisos oficiales</div>
+                            <div class="display-6 fw-bold text-purple mb-1" style="color: var(--violet-primary);">1</div>
+                            <div class="text-secondary small">Dictamen propio corregido con los avisos oficiales (PHP2Shell)</div>
                         </div>
                     </div>
                     <div class="col-md-3 col-6">
                         <div class="p-3 rounded-3 text-center" style="background: var(--bg-subtle); border: 1px solid var(--border-light);">
-                            <div class="display-6 fw-bold text-success mb-1">0 Locks</div>
-                            <div class="text-secondary small">Impacto en DB operativa (Ingesta Read-Only)</div>
+                            <div class="display-6 fw-bold text-success mb-1">7</div>
+                            <div class="text-secondary small">Técnicas distintas detrás de un mismo origen</div>
                         </div>
                     </div>
                 </div>
@@ -114,18 +114,18 @@
                         <span class="fw-bold fs-6 text-light">2. Ciclo de Vida de la Ingeniería de Detección</span>
                     </div>
                 </div>
-                <h4 class="text-light mb-3">De la Inteligencia de Parches a la Detección Resiliente</h4>
+                <h4 class="text-light mb-3">Del Aviso de Seguridad a la Regla de Detección</h4>
                 <p class="text-secondary">
-                    Las reglas de auditoría no salieron de plantillas genéricas. Surgieron de un proceso formal de ingeniería inversa sobre vulnerabilidades corregidas en versiones superiores de la aplicación: cada parche de seguridad fue modelado como una firma pasiva para detectar si actores externos intentaban explotar dichas fallas en producción.
+                    Las reglas no salieron de plantillas genéricas. Partieron de avisos de seguridad y parches públicos: de cada uno se extrajo qué rastro dejaría un intento de explotación en los registros, y ese rastro se convirtió en una regla pasiva.
                 </p>
 
                 <!-- Diagrama Mermaid: Ciclo de Detección -->
                 <div class="diagram-box mx-auto my-4" style="max-width: 860px;">
 <pre class="mermaid">
 flowchart TD
-    A["<b>1. Análisis de Parches & CVEs</b><br/>• Monitoreo de boletines oficiales<br/>• Identificación de condiciones de explotación"] --> B["<b>2. Detector Pasivo</b><br/>• Extracción de firmas y patrones de log<br/>• Control compensatorio sin tocar código de producción"]
+    A["<b>1. Análisis de Parches & CVEs</b><br/>• Monitoreo de boletines oficiales<br/>• Identificación de condiciones de explotación"] --> B["<b>2. Detector Pasivo</b><br/>• Extracción de firmas y patrones de log<br/>• Lee registros, no modifica la aplicación"]
     B --> C["<b>3. Triage Cuantitativo</b><br/>• Separación de ataques reales vs ruido operativo<br/>• Contraste de reportes externos con la fuente oficial"]
-    C --> D["<b>4. Calibración & Blindaje</b><br/>• Filtros específicos (exclusión cid:, dominios)<br/>• Hardening en runtime (ini_get, disable_functions)"]
+    C --> D["<b>4. Calibración & Blindaje</b><br/>• Filtros específicos (exclusión cid:, dominios)<br/>• Umbrales según el origen"]
     D -->|"Mejora continua y menor ruido"| B
 </pre>
                 </div>
@@ -136,7 +136,7 @@ flowchart TD
                         <i class="fas fa-microchip me-2" style="color: var(--color-galaxy-cyan);"></i>Calibración Metodológica de Herramientas Activas: De v3 a v4
                     </h5>
                     <p class="text-secondary small mb-3">
-                        El rigor del motor pasivo surgió de aprender cómo se equivocan las herramientas de evaluación activa. Durante el desarrollo iterativo de los scanners (v1 a v5), la transición de v3 a v4 se centró en eliminar sistemáticamente las asunciones teóricas que producían falsos positivos:
+                        La calibración también surgió de aprender cómo se equivocan las herramientas de evaluación activa. Durante el desarrollo iterativo de los scanners (v1 a v5), la transición de v3 a v4 se centró en eliminar sistemáticamente las asunciones teóricas que producían falsos positivos:
                     </p>
 
                     <div class="table-responsive">
@@ -152,7 +152,7 @@ flowchart TD
                                 <tr>
                                     <td><strong class="text-light">XSS Almacenado</strong></td>
                                     <td class="text-secondary">Esperar ver el payload reflejado en la respuesta inmediata del <code>POST</code> de creación.</td>
-                                    <td><span class="text-info">Segunda petición HTTP obligatoria:</span> re-consulta explícita del ticket creado para verificar persistencia real en base de datos.</td>
+                                    <td><span class="text-info">Segunda petición HTTP obligatoria:</span> nueva consulta del registro creado para verificar persistencia real en base de datos.</td>
                                 </tr>
                                 <tr>
                                     <td><strong class="text-light">SQLi Ciego por Tiempo</strong></td>
@@ -176,204 +176,180 @@ flowchart TD
             </div>
         </section>
 
-        <!-- 3. Matriz de Triage Cuantitativo -->
+        <!-- 3. Matriz de Triage -->
         <section class="mb-5">
             <div class="glass-card">
                 <div class="glass-card-header">
                     <div class="d-flex align-items-center gap-2">
                         <span class="brand-icon" style="color: var(--color-galaxy-pink);"><i class="fas fa-list-check"></i></span>
-                        <span class="fw-bold fs-6 text-light">3. Triage Cuantitativo: Clasificación Inicial vs. Veredicto Final</span>
+                        <span class="fw-bold fs-6 text-light">3. Triage: Clasificación Inicial vs. Veredicto Final</span>
                     </div>
                 </div>
-                <h4 class="text-light mb-3">Reevaluación de los 8 Vectores de Alerta Registrados</h4>
+                <h4 class="text-light mb-3">Qué Era Cada Alerta</h4>
                 <p class="text-secondary">
-                    El análisis forense profundo sobre la base de datos de eventos permitió reclasificar los incidentes, ajustando los umbrales de severidad:
+                    La precisión responde a una pregunta: de todo lo que el detector marcó, ¿cuánto era real? Los volúmenes exactos se omiten por confidencialidad.
                 </p>
 
                 <div class="table-responsive mb-4">
                     <table class="table analysis-table align-middle mb-0">
                         <thead>
                             <tr>
-                                <th>Código Detector</th>
-                                <th>Severidad</th>
-                                <th>Volumen</th>
-                                <th>Veredicto Triage Forense</th>
-                                <th>Causa Raíz del Ruido / Diagnóstico</th>
-                                <th>Precisión Antes</th>
-                                <th>Precisión Después</th>
+                                <th>Detector</th>
+                                <th>Severidad inicial</th>
+                                <th>Veredicto</th>
+                                <th>Diagnóstico</th>
+                                <th>Precisión inicial</th>
+                                <th>Ajuste definido</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
                                 <td><code>BRUTE-001</code></td>
                                 <td><span class="badge bg-danger">Alta</span></td>
-                                <td>243 intentos (10 IPs)</td>
-                                <td><span class="text-danger fw-bold">Ataque Real</span></td>
-                                <td>Fuerza bruta distribuida externa + Campaña multi-vector avanzada oculta.</td>
-                                <td>100%</td>
-                                <td>100% (umbrales diferenciados interna/externa)</td>
+                                <td><span class="text-danger fw-bold">Ataque real</span></td>
+                                <td>Intentos de acceso repetidos desde varios orígenes. Uno de ellos escondía la actividad de la sección 4.</td>
+                                <td>Acertó</td>
+                                <td>Umbrales distintos según el origen</td>
                             </tr>
                             <tr>
                                 <td><code>CSRF-001 / BOT</code></td>
                                 <td><span class="badge bg-danger">Alta</span></td>
-                                <td>140+ eventos (2 IPs)</td>
-                                <td><span class="text-warning fw-bold">Scraping / Bot</span></td>
-                                <td>Peticiones POST automatizadas sin cookies ni token CSRF de sesión.</td>
-                                <td>100%</td>
-                                <td>100% (reclasificado a bot scraping)</td>
+                                <td><span class="text-warning fw-bold">Actividad automatizada</span></td>
+                                <td>Solicitudes POST sin cookies ni token de sesión: un bot, no un ataque CSRF.</td>
+                                <td>Acertó en el evento, no en la causa</td>
+                                <td>Reclasificar como bot</td>
                             </tr>
                             <tr>
                                 <td><code>XSS-001</code></td>
                                 <td><span class="badge bg-danger">Alta</span></td>
-                                <td>50 eventos (13 tickets)</td>
-                                <td><span class="text-success fw-bold">Falso Positivo</span></td>
-                                <td>44 eventos por adjuntos legítimos MIME <code>src="cid:..."</code>; 6 por firmas corporativas.</td>
-                                <td>0%</td>
-                                <td><strong>88% filtrado</strong> (Fix B5 omitiendo esquema <code>cid:</code>)</td>
+                                <td><span class="text-success fw-bold">Falso positivo</span></td>
+                                <td>El 88&nbsp;% eran imágenes adjuntas de correo (<code>src="cid:..."</code>). El resto, firmas corporativas.</td>
+                                <td>0&nbsp;%</td>
+                                <td>Ignorar el esquema <code>cid:</code>. Las firmas siguen dando falsos positivos</td>
                             </tr>
                             <tr>
                                 <td><code>TRAVERSAL-001</code></td>
                                 <td><span class="badge bg-danger">Alta</span></td>
-                                <td>41 eventos</td>
-                                <td><span class="text-danger fw-bold">3 Reales</span> / 38 FP</td>
-                                <td>3 peticiones con <code>../../Windows/win.ini</code> desde IP atacante. 38 eventos por procesador de mails.</td>
-                                <td>7.3%</td>
-                                <td><strong>100%</strong> (regex acotada a secuencias fuera de webroot)</td>
+                                <td><span class="text-danger fw-bold">Pocos reales, mayoría ruido</span></td>
+                                <td>Hubo solicitudes reales con <code>../../Windows/win.ini</code>. El resto lo generaba el procesamiento de correos.</td>
+                                <td>Menos del 10&nbsp;%</td>
+                                <td>Exigir secuencias que salgan del directorio web</td>
                             </tr>
                             <tr>
                                 <td><code>SQL-INJECTION</code></td>
                                 <td><span class="badge bg-danger">Crítica</span></td>
-                                <td>Historial correlacionado</td>
-                                <td><span class="text-danger fw-bold">Sondeo Malicioso</span></td>
-                                <td>Inyección boolean-based (<code>admin' or 1=1 -- -</code>) ejecutada por la misma IP atacante.</td>
-                                <td>100%</td>
-                                <td>100% (bloqueado por validación de parámetros)</td>
+                                <td><span class="text-success fw-bold">Falso positivo</span></td>
+                                <td>IP de un rango reservado para documentación, usuario inexistente y ningún registro que respalde la alerta.</td>
+                                <td>0&nbsp;%</td>
+                                <td>Verificar que exista el evento de origen</td>
                             </tr>
                             <tr>
                                 <td><code>MAILER-001</code></td>
                                 <td><span class="badge bg-warning text-dark">Media</span></td>
-                                <td>72 eventos en 9 min</td>
-                                <td><span class="text-info fw-bold">Falla Operativa</span></td>
-                                <td>Caída TCP en relay SMTP externo (puerto 587, <code>socket write fail</code>). Cero intrusión.</td>
-                                <td>0%</td>
-                                <td><strong>Reclasificado</strong> a Alerta de Infraestructura / SLA</td>
+                                <td><span class="text-info fw-bold">Falla operativa</span></td>
+                                <td>Se cortó la conexión con el servidor de correo saliente. Sin intrusión.</td>
+                                <td>0&nbsp;%</td>
+                                <td>Pasar a alertas de infraestructura</td>
                             </tr>
                             <tr>
                                 <td><code>ACTIVITY-001/2</code></td>
                                 <td><span class="badge bg-warning text-dark">Media</span></td>
-                                <td>24 picos de carga</td>
-                                <td><span class="text-success fw-bold">Tráfico Legítimo</span></td>
-                                <td>Procesamiento batch de importación de expedientes (cuenta de servicio).</td>
-                                <td>0%</td>
-                                <td><strong>100%</strong> (exclusión de procesos automatizados)</td>
+                                <td><span class="text-success fw-bold">Tráfico legítimo</span></td>
+                                <td>Importación de registros por lotes con una cuenta de servicio.</td>
+                                <td>0&nbsp;%</td>
+                                <td>Excluir procesos automatizados conocidos</td>
                             </tr>
                             <tr>
                                 <td><code>PHP-UPLOAD-001</code></td>
-                                <td><span class="badge bg-danger">Crítica (9.2)</span></td>
-                                <td>3 rutas auditadas</td>
-                                <td><span class="text-warning fw-bold">No concluyente / Mitigación parcial</span></td>
-                                <td>Un HTTP 200 en multipart no confirma ni descarta la falla. <code>upload_progress=0</code> cierra solo una de las vías.</td>
+                                <td><span class="badge bg-danger">Crítica</span></td>
+                                <td><span class="text-warning fw-bold">No concluyente</span></td>
+                                <td>Una respuesta HTTP 200 a una solicitud multipart no confirma ni descarta la falla (sección 6).</td>
                                 <td>No medible</td>
-                                <td>No medible (se verifica por versión de PHP)</td>
+                                <td>Verificar por versión de PHP</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
+
+                <div class="row g-3">
+                    <div class="col-12">
+                        <div class="p-3 rounded-3 h-100" style="background: var(--bg-subtle); border: 1px solid var(--border-light);">
+                            <strong class="text-info small d-block mb-1"><i class="fas fa-magnifying-glass me-1"></i>Una alerta falsa que llevó a un hallazgo real</strong>
+                            <p class="text-secondary small m-0">
+                                La alerta de inyección SQL no tenía respaldo. Al buscar su origen en registros históricos aparecieron intentos reales de fechas anteriores, sin acceso logrado, que el detector no podía ver porque solo analiza una ventana reciente.
+                            </p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- 4. Hallazgo Crítico: La Campaña Multi-Vector Oculta -->
+        <!-- 4. Actividad no autorizada de 13 días -->
         <section class="mb-5">
             <div class="glass-card">
                 <div class="glass-card-header">
                     <div class="d-flex align-items-center gap-2">
                         <span class="brand-icon" style="color: var(--color-galaxy-pink);"><i class="fas fa-crosshairs"></i></span>
-                        <span class="fw-bold fs-6 text-light">4. Investigación de Incidente: Campaña Multi-Vector Avanzada</span>
+                        <span class="fw-bold fs-6 text-light">4. Investigación: Actividad No Autorizada de 13 Días</span>
                     </div>
                 </div>
-                <h4 class="text-light mb-3">La IP Subclasificada: De "Fuerza Bruta Lenta" a Reconocimiento Activo</h4>
+                <h4 class="text-light mb-3">De "Fuerza Bruta Lenta" a Varias Técnicas Encadenadas</h4>
                 <p class="text-secondary">
-                    Uno de los hallazgos más relevantes del triage surgió al analizar la IP <code>198.51.100.36</code>. Inicialmente, el sistema la agrupó como una alerta menor de fuerza bruta (15 intentos fallidos distribuidos a lo largo de días, con una tasa casi imperceptible de 0.2 intentos/hora para evadir umbrales volumétricos).
-                </p>
-                <p class="text-secondary">
-                    Al cruzar cronológicamente las tablas de eventos del sistema (<code>system_audit_log</code> y <code>ticket_thread_entry</code>), se descubrió que esta IP ejecutó una <strong>campaña de reconocimiento y explotación activa de 13 días</strong> sondeando sistemáticamente múltiples clases de vulnerabilidades:
+                    El detector había clasificado un origen como fuerza bruta de baja intensidad: pocos intentos fallidos, muy espaciados. Al cruzar por IP los registros de acceso, de errores y de mensajes, aparecieron <strong>13 días de actividad con técnicas variadas</strong>. Se comprobó que no correspondía a una prueba autorizada.
                 </p>
 
-                <!-- Cronología de la Campaña -->
                 <div class="table-responsive mb-4">
                     <table class="table analysis-table align-middle mb-0">
                         <thead>
                             <tr>
-                                <th>Fecha / Hora</th>
-                                <th>Vector de Ataque</th>
-                                <th>Carga Maliciosa (Payload / URL)</th>
+                                <th>Técnica</th>
+                                <th>Rastro en los registros</th>
                                 <th>Severidad</th>
-                                <th>Diagnóstico del Triage</th>
+                                <th>Lectura</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td>Día 1 · 11:42</td>
-                                <td>Fuerza Bruta / Guessing</td>
-                                <td>Intentos de autenticación con DNIs nominales</td>
+                                <td>Intentos de acceso</td>
+                                <td>Autenticación con identificadores de usuario, a un ritmo muy bajo</td>
                                 <td><span class="badge bg-warning text-dark">Media</span></td>
-                                <td>Sondeo de credenciales a bajo régimen (bajo radar).</td>
+                                <td>Parecía fuerza bruta menor.</td>
                             </tr>
                             <tr>
-                                <td>Día 4 · 09:56</td>
-                                <td>Evasión CSRF</td>
-                                <td>Peticiones POST directas hacia formulario de login</td>
+                                <td>Solicitudes sin token CSRF</td>
+                                <td>POST directos al formulario de login</td>
                                 <td><span class="badge bg-warning text-dark">Media</span></td>
-                                <td>Verificación de controles anti-automatización.</td>
+                                <td>Prueba de los controles contra automatización.</td>
                             </tr>
                             <tr>
-                                <td>Día 6 · 07:36</td>
-                                <td><strong>RFI / RCE (PHP CGI)</strong></td>
-                                <td><code>index.php?-d+allow_url_include=on+-d+auto_prepend_file=php://input</code></td>
+                                <td><strong>Ejecución remota (PHP CGI)</strong></td>
+                                <td><code>?-d+allow_url_include=on+-d+auto_prepend_file=php://input</code></td>
                                 <td><span class="badge bg-danger">Crítica</span></td>
-                                <td>Intento de explotación de CVE-2012-1823 para inyectar código PHP arbitrario.</td>
+                                <td>Intento de explotar CVE-2012-1823, una falla pública de 2012.</td>
                             </tr>
                             <tr>
-                                <td>Día 6 · 13:33</td>
-                                <td><strong>Subida Arbitraria de Archivos</strong></td>
+                                <td><strong>Subida de archivos</strong></td>
                                 <td><code>/?gf_page=upload</code></td>
                                 <td><span class="badge bg-danger">Crítica</span></td>
-                                <td>Intento de subida de web shell mediante vector de plugins web conocidos.</td>
+                                <td>Busca un plugin conocido para subir una web shell.</td>
                             </tr>
                             <tr>
-                                <td>Día 7 · 09:22</td>
-                                <td>Inyección de Componentes</td>
-                                <td>Sondeo de parámetros en módulos de mapas y extensiones</td>
-                                <td><span class="badge bg-warning text-dark">Alta</span></td>
-                                <td>Fuzzing de componentes de terceros no instalados.</td>
-                            </tr>
-                            <tr>
-                                <td>Día 10 · 13:12</td>
-                                <td><strong>RFI / RCE Reincidente</strong></td>
-                                <td>Reintento de <code>php://input</code> con cabeceras modificadas</td>
-                                <td><span class="badge bg-danger">Crítica</span></td>
-                                <td>Persistencia en la búsqueda de ejecución de código.</td>
-                            </tr>
-                            <tr>
-                                <td>Día 12 · 01:14</td>
-                                <td>Fuzzing de Directorios</td>
-                                <td>60+ peticiones en 30 segundos sobre <code>/kb/index.php/...</code></td>
-                                <td><span class="badge bg-warning text-dark">Alta</span></td>
-                                <td>Enumeración agresiva de rutas y endpoints de API.</td>
-                            </tr>
-                            <tr>
-                                <td>Día 13 · 14:15</td>
-                                <td><strong>Template Injection (SSTI)</strong></td>
-                                <td>Sondeo de plantillas Confluence (CVE-2022-26134)</td>
+                                <td>Enumeración de rutas</td>
+                                <td>Ráfaga de solicitudes sobre la base de conocimiento</td>
                                 <td><span class="badge bg-danger">Alta</span></td>
-                                <td>Escaneo de vulnerabilidades conocidas de middleware.</td>
+                                <td>Reconocimiento automatizado.</td>
                             </tr>
                             <tr>
-                                <td>Día 13 · 20:55</td>
-                                <td><strong>Path Traversal</strong></td>
-                                <td><code>/?Command=NOOP&InternalFile=../../../../Windows/win.ini</code></td>
+                                <td><strong>Inyección de plantillas</strong></td>
+                                <td>Sondeo de CVE-2022-26134 (Confluence)</td>
                                 <td><span class="badge bg-danger">Alta</span></td>
-                                <td>Intento de escape de directorio (neutralizado por host Linux).</td>
+                                <td>Prueba un producto que no era el instalado: escaneo genérico.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Path traversal</strong></td>
+                                <td><code>/?InternalFile=../../../../Windows/win.ini</code></td>
+                                <td><span class="badge bg-danger">Alta</span></td>
+                                <td>Busca un archivo de Windows.</td>
                             </tr>
                         </tbody>
                     </table>
@@ -381,54 +357,47 @@ flowchart TD
 
                 <div class="p-3 rounded-3" style="background: rgba(244, 63, 94, 0.08); border: 1px solid rgba(244, 63, 94, 0.25);">
                     <p class="m-0 text-light small">
-                        <strong style="color: var(--rose-primary);"><i class="fas fa-triangle-exclamation me-2"></i>Lección de Detección:</strong>
-                        Un sistema de seguridad que solo evalúa alertas de forma aislada clasifica este incidente como "15 logins fallidos". Al correlacionar por IP a través de múltiples tablas de auditoría, se reveló una campaña hostil completa con intentos de RFI, File Upload y Path Traversal, justificando el bloqueo perimetral total de la dirección.
+                        <strong style="color: var(--rose-primary);"><i class="fas fa-triangle-exclamation me-2"></i>Lección de detección:</strong>
+                        cada alerta por separado parecía menor. La correlación por origen, cruzando varias fuentes, mostró el conjunto. Las fechas, los volúmenes y los datos del origen se omiten por confidencialidad.
                     </p>
                 </div>
             </div>
         </section>
 
-        <!-- 5. Threat Intelligence & Análisis Forense de Orígenes (OSINT) -->
+        <!-- 5. Investigación de orígenes con fuentes públicas -->
         <section class="mb-5">
             <div class="glass-card">
                 <div class="glass-card-header">
                     <div class="d-flex align-items-center gap-2">
                         <span class="brand-icon" style="color: var(--color-galaxy-cyan);"><i class="fas fa-satellite-dish"></i></span>
-                        <span class="fw-bold fs-6 text-light">5. Threat Intelligence & Análisis de Red (OSINT)</span>
+                        <span class="fw-bold fs-6 text-light">5. Investigación de Orígenes con Fuentes Públicas (OSINT)</span>
                     </div>
                 </div>
-                <h4 class="text-light mb-3">Trazabilidad de Infraestructura Adversaria</h4>
+                <h4 class="text-light mb-3">Averiguar sin Tocar el Equipo Ajeno</h4>
                 <p class="text-secondary">
-                    Ante los picos de fuerza bruta en el portal administrativo, se aplicaron técnicas de inteligencia de amenazas (Threat Intelligence) y análisis forense de red sobre las IPs atacantes más persistentes para evaluar su infraestructura y capacidades:
+                    Otra IP, externa y sin relación comprobada con la actividad anterior, concentraba solicitudes automatizadas sin token CSRF. WHOIS, DNS inverso y geolocalización mostraron que pertenecía a un proveedor de hosting comercial. Eso es compatible con un servidor alquilado o comprometido, pero <strong>no permite saber quién lo operaba</strong>.
                 </p>
 
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <div class="p-3 rounded-3 h-100" style="background: var(--bg-subtle); border: 1px solid var(--border-light);">
-                            <h6 class="text-light fw-bold mb-2"><i class="fas fa-network-wired text-cyan me-2"></i>MTR, Traceroute & Enrutamiento</h6>
-                            <p class="text-secondary small mb-2">
-                                Se ejecutó análisis MTR y traceroute bidireccional identificando 21 saltos de red con convergencia a través de enlaces transoceánicos hacia servidores VPS comerciales alojados en centros de datos internacionales (GoDaddy LLC / AS26496).
-                            </p>
-                            <div class="font-monospace small text-secondary p-2 rounded" style="background: rgba(0,0,0,0.2); font-size: 0.78rem;">
-                                • Rango: 198.51.100.0/24 (ASN Comercial)<br>
-                                • Latencia promedio: 404 ms (21 saltos)<br>
-                                • Reverse DNS (PTR): host.secureserver.net
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="p-3 rounded-3 h-100" style="background: var(--bg-subtle); border: 1px solid var(--border-light);">
-                            <h6 class="text-light fw-bold mb-2"><i class="fas fa-radar text-cyan me-2"></i>Reconocimiento Activo del Atacante</h6>
-                            <p class="text-secondary small mb-2">
-                                El escaneo Nmap defensivo sobre el host atacante reveló servicios de correo (Exim 4.99) y servidores web con banners activos, confirmando que las peticiones provenían de servidores comprometidos o proxies comerciales utilizados para enmascarar el origen del ataque.
-                            </p>
-                            <div class="font-monospace small text-secondary p-2 rounded" style="background: rgba(0,0,0,0.2); font-size: 0.78rem;">
-                                • Open Ports: 22/tcp (SSH), 80/tcp, 443/tcp, 587/tcp<br>
-                                • Táctica: Servidor de relay intermedio<br>
-                                • Acción: Registro en feed de reputación IP institucional
-                            </div>
-                        </div>
-                    </div>
+                <div class="table-responsive mb-4">
+                    <table class="table analysis-table align-middle mb-0">
+                        <thead>
+                            <tr><th>Pregunta</th><th>Fuente</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>¿De quién es la IP?</td><td>WHOIS / RDAP</td></tr>
+                            <tr><td>¿Qué nombre tiene?</td><td>DNS inverso</td></tr>
+                            <tr><td>¿Ya la denunciaron otros?</td><td>AbuseIPDB, GreyNoise</td></tr>
+                            <tr><td>¿Qué servicios expone?</td><td>Shodan o Censys, que ya la escanearon</td></tr>
+                            <tr><td>¿Qué hizo en el sistema propio?</td><td>Los registros propios, la fuente más valiosa</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="p-3 rounded-3" style="background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25);">
+                    <p class="m-0 text-light small">
+                        <strong style="color: var(--color-galaxy-cyan);"><i class="fas fa-scale-balanced me-2"></i>Criterio:</strong>
+                        no se interactúa con el equipo de origen, porque puede pertenecer a otra víctima. La respuesta se limita a los sistemas propios y al contacto de abuso del proveedor.
+                    </p>
                 </div>
             </div>
         </section>
@@ -442,12 +411,15 @@ flowchart TD
                         <span class="fw-bold fs-6 text-light">6. PHP2Shell: Cómo se Corrigió un Dictamen (CVE-2026-109618 / 109619)</span>
                     </div>
                 </div>
-                <h4 class="text-light mb-3">De "Falso Positivo" a "Mitigación Parcial"</h4>
+                <h4 class="text-light mb-3">De "Falso Positivo" a "No Concluyente"</h4>
                 <p class="text-secondary">
-                    En octubre de 2026 se publicó <strong>PHP2Shell</strong>, dos vulnerabilidades críticas del intérprete de PHP (CVSS 9.2) que permiten ejecución remota de código sin autenticación. Un escáner de caja negra marcó los formularios de la plataforma porque respondían <code>HTTP 200 OK</code> a solicitudes multipart.
+                    En octubre de 2026 se publicó <strong>PHP2Shell</strong>, dos vulnerabilidades críticas del intérprete de PHP (CVSS 9.2) que permiten ejecución remota de código sin autenticación. Un reporte de caja negra señaló formularios web solo porque respondían <code>HTTP 200 OK</code> a solicitudes multipart.
                 </p>
                 <p class="text-secondary">
                     <strong>El primer dictamen fue "falso positivo".</strong> Suponía que el ataque necesitaba tres pasos: escribir en el archivo de sesión, incluirlo mediante un LFI y ejecutar comandos. Esa cadena corresponde a una técnica anterior que también usa <code>PHP_SESSION_UPLOAD_PROGRESS</code>, no a estas fallas. Los avisos oficiales describen <strong>corrupción de memoria dentro del intérprete, que no requiere un LFI</strong>, así que el dictamen se corrigió.
+                </p>
+                <p class="text-secondary small">
+                    <strong class="text-light">Alcance:</strong> esta sección analiza los avisos públicos. No describe la versión, la configuración ni el estado de ningún servidor.
                 </p>
 
                 <!-- Diagrama Mermaid: Las dos vulnerabilidades y el alcance de la mitigación -->
@@ -528,7 +500,7 @@ flowchart LR
                         <div class="p-3 rounded-3 h-100" style="background: var(--bg-subtle); border: 1px solid var(--border-light);">
                             <strong class="text-success small d-block mb-1"><i class="fas fa-code-branch me-1"></i>3. Qué define el veredicto</strong>
                             <p class="text-secondary small m-0">
-                                La versión del intérprete y el aviso del fabricante. Los controles de configuración reducen la exposición mientras se planifica la actualización.
+                                La versión del intérprete y el aviso del fabricante. Los controles de configuración reducen la exposición, pero no reemplazan la actualización.
                             </p>
                         </div>
                     </div>
@@ -542,151 +514,46 @@ flowchart LR
             </div>
         </section>
 
-        <!-- 7. Arquitectura del Detector Pasivo Desacoplado PHP-UPLOAD-001 -->
+        <!-- 7. Principios de trabajo -->
         <section class="mb-5">
             <div class="glass-card">
                 <div class="glass-card-header">
                     <div class="d-flex align-items-center gap-2">
-                        <span class="brand-icon" style="color: var(--color-galaxy-cyan);"><i class="fas fa-cubes"></i></span>
-                        <span class="fw-bold fs-6 text-light">7. Diseño del Detector Pasivo Desacoplado `PHP-UPLOAD-001`</span>
+                        <span class="brand-icon" style="color: var(--color-galaxy-cyan);"><i class="fas fa-compass"></i></span>
+                        <span class="fw-bold fs-6 text-light">7. Principios de Trabajo</span>
                     </div>
                 </div>
-                <h4 class="text-light mb-3">Supervisión Proactiva sin Sobrecarga en la Base de Producción</h4>
-                <p class="text-secondary">
-                    Para monitorear posibles intentos de sondeo sin inyectar tráfico activo ni degradar la base de datos de tickets en producción, se implementó una arquitectura desacoplada de 4 capas:
+                <h4 class="text-light mb-3">Tres Reglas para Analizar Alertas</h4>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="p-3 rounded-3 h-100" style="background: var(--bg-subtle); border: 1px solid var(--border-light);">
+                            <strong class="text-info small d-block mb-1"><i class="fas fa-eye me-1"></i>1. Leer sin modificar</strong>
+                            <p class="text-secondary small m-0">El análisis usa acceso de solo lectura y no interviene en la aplicación que observa. Investigar no debe alterar la evidencia ni el servicio.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 rounded-3 h-100" style="background: var(--bg-subtle); border: 1px solid var(--border-light);">
+                            <strong class="text-warning small d-block mb-1"><i class="fas fa-link me-1"></i>2. Verificar el evento de origen</strong>
+                            <p class="text-secondary small m-0">Antes de escalar una alerta se comprueba que exista el registro que la respalda. Es lo que permitió descartar la de inyección SQL.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 rounded-3 h-100" style="background: var(--bg-subtle); border: 1px solid var(--border-light);">
+                            <strong class="text-success small d-block mb-1"><i class="fas fa-user-shield me-1"></i>3. No copiar datos sensibles</strong>
+                            <p class="text-secondary small m-0">Un hallazgo guarda solo lo necesario para entenderlo. Las contraseñas, los hashes y los datos personales no se copian.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Confidencialidad -->
+        <section class="mb-5">
+            <div class="confidential-callout">
+                <h6><i class="fas fa-user-shield me-2"></i>Criterio Editorial & Confidencialidad Profesional</h6>
+                <p class="small text-secondary mb-0">
+                    Este caso está anonimizado: no se identifican el organismo, el producto, las direcciones, las fechas ni los volúmenes por detector, y no se describe el estado de ningún sistema en producción.
                 </p>
-                <p class="text-secondary small">
-                    <strong class="text-light">Alcance:</strong> esta firma detecta sondeos que mencionan el progreso de subida, una de las vías de CVE-2026-109619. No detecta la explotación de CVE-2026-109618, y no encontrar coincidencias no demuestra que el servidor esté a salvo.
-                </p>
-
-                <!-- Diagrama Mermaid: Arquitectura del Detector -->
-                <div class="diagram-box mx-auto my-4" style="max-width: 860px;">
-<pre class="mermaid">
-flowchart TB
-    subgraph SOURCE ["1. Servidor Web de Mesa de Ayuda (Producción)"]
-        DB["MariaDB (10.0.1.60)<br/>• system_audit_log (errores y eventos)<br/>• ticket_thread_entry (mensajes y tickets)"]
-    end
-
-    subgraph HARVEST ["2. Ingesta Segura Read-Only"]
-        HW["Harvester Worker<br/>• Conexión READ-ONLY exclusiva<br/>• Extracción incremental sin locks"]
-    end
-
-    subgraph AUDIT_DB ["3. Plataforma de Auditoría Forense"]
-        PG["PostgreSQL (audit_operations)<br/>• Particionado histórico (90 días)<br/>• Inmutable / Append-only"]
-    end
-
-    subgraph ENGINE ["4. Motor de Análisis (Go)"]
-        GO["Audit Engine (Go Core)<br/>• pgDetectPHPUploadProgress<br/>• Búsqueda eficiente de IoCs<br/>• Endpoint REST API"]
-    end
-
-    subgraph UI ["5. Consola de Seguridad (SvelteKit)"]
-        SK["Dashboard SOC<br/>• Triage visual de alertas<br/>• Severidad CVSS 9.2 calculada"]
-    end
-
-    DB -->|"Select incremental (RO)"| HW
-    HW -->|"Insert append-only"| PG
-    PG -->|"Query indexada"| GO
-    GO -->|"JSON REST API"| SK
-</pre>
-                </div>
-
-                <!-- Fragmento de Código de Detección en Go -->
-                <div class="code-window my-4">
-                    <div class="code-window-header">
-                        <div class="window-dots">
-                            <span class="window-dot dot-red"></span>
-                            <span class="window-dot dot-yellow"></span>
-                            <span class="window-dot dot-green"></span>
-                        </div>
-                        <span class="code-window-title">core/scanners/vuln_scanner_critical.go — Firma de Detección</span>
-                        <span class="badge bg-secondary" style="font-size: 0.7rem; font-family: var(--font-mono);">Go</span>
-                    </div>
-                    <div class="code-window-body">
-<pre class="m-0" style="white-space: pre; font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.5; color: #f1f5f9; background: transparent; border: none; padding: 0; overflow-x: auto;"><span style="color: #94a3b8;">// pgDetectPHPUploadProgress inspecciona operaciones históricas ingestadas</span>
-<span style="color: #94a3b8;">// buscando cadenas asociadas a sondeos de CVE-2026-109619 sin penalizar tráfico legítimo.</span>
-<span style="color: #c084fc;">func</span> (s *SecurityScanner) <span style="color: #38bdf8;">pgDetectPHPUploadProgress</span>(ctx context.Context, windowDays <span style="color: #38bdf8;">int</span>) ([]AlertFinding, <span style="color: #38bdf8;">error</span>) {
-    query := <span style="color: #4ade80;">`
-        SELECT id, ip_origen, uri_acceso, payload_raw, created_at
-        FROM audit_operations
-        WHERE created_at >= NOW() - ($1 || ' days')::INTERVAL
-          AND (
-              payload_raw ILIKE '%PHP_SESSION_UPLOAD_PROGRESS%'
-              OR payload_raw ILIKE '%session.upload_progress%'
-              OR uri_acceso ILIKE '%upload_progress%'
-          )
-        ORDER BY created_at DESC LIMIT 100`</span>
-
-    rows, err := s.db.QueryContext(ctx, query, windowDays)
-    <span style="color: #c084fc;">if</span> err != nil {
-        <span style="color: #c084fc;">return</span> nil, fmt.Errorf(<span style="color: #4ade80;">"falla al consultar audit_operations: %w"</span>, err)
-    }
-    <span style="color: #c084fc;">defer</span> rows.Close()
-
-    <span style="color: #94a3b8;">// El detector clasifica y calcula el score CVSS 9.2 automáticamente</span>
-    <span style="color: #c084fc;">return</span> s.processUploadProgressFindings(rows)
-}</pre>
-                    </div>
-                </div>
-
-                <!-- Subsección: Invariantes de Ingeniería en Go y AppSec -->
-                <div class="mt-4 pt-3 border-top border-secondary border-opacity-25">
-                    <h5 class="text-light fs-6 mb-3">
-                        <i class="fas fa-shield-halved me-2" style="color: var(--color-galaxy-purple);"></i>Invariantes de Ingeniería en Go & Seguridad por Diseño (AppSec)
-                    </h5>
-                    <p class="text-secondary small mb-3">
-                        La plataforma desacoplada de auditoría opera sobre principios estrictos de resiliencia de datos y mitigación intrínseca de riesgos de seguridad:
-                    </p>
-
-                    <div class="row g-3">
-                        <div class="col-md-6">
-                            <div class="p-3 rounded-3 h-100" style="background: rgba(30, 41, 59, 0.4); border: 1px solid rgba(148, 163, 184, 0.2);">
-                                <div class="d-flex align-items-center gap-2 mb-2">
-                                    <span class="badge bg-primary">Manifest-First & Fast-Forward</span>
-                                    <small class="text-secondary font-monospace">Ingesta Resiliente</small>
-                                </div>
-                                <p class="text-secondary small m-0">
-                                    Contrato estricto sobre las 6 tablas origen de la fuente. Algoritmo de <em>fast-forward</em> que permite arrancar en frío omitiendo histórico irrelevante y checkpointing idempotente con auto-recuperación ante inconsistencias.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="col-md-6">
-                            <div class="p-3 rounded-3 h-100" style="background: rgba(30, 41, 59, 0.4); border: 1px solid rgba(148, 163, 184, 0.2);">
-                                <div class="d-flex align-items-center gap-2 mb-2">
-                                    <span class="badge bg-success">Garantía Mecánica Read-Only</span>
-                                    <small class="text-secondary font-monospace">SET SESSION RO</small>
-                                </div>
-                                <p class="text-secondary small m-0">
-                                    El aislamiento no depende solo de las credenciales DSN: se fuerza <code>SET SESSION TRANSACTION READ ONLY</code> a nivel de conexión en Go y se valida con tests de integración negativos que verifican el rechazo de mutaciones.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="col-md-6">
-                            <div class="p-3 rounded-3 h-100" style="background: rgba(30, 41, 59, 0.4); border: 1px solid rgba(148, 163, 184, 0.2);">
-                                <div class="d-flex align-items-center gap-2 mb-2">
-                                    <span class="badge bg-danger">Regla Anti-Fuga CRYPTO-001</span>
-                                    <small class="text-secondary font-monospace">Protección Credenciales</small>
-                                </div>
-                                <p class="text-secondary small m-0">
-                                    Al auditar cuentas de personal con hashes obsoletos, el detector guarda exclusivamente el nombre del algoritmo (ej. <code>MD5</code>) o un flag booleano. El material criptográfico jamás se persiste ni se envía a la API/UI.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="col-md-6">
-                            <div class="p-3 rounded-3 h-100" style="background: rgba(30, 41, 59, 0.4); border: 1px solid rgba(148, 163, 184, 0.2);">
-                                <div class="d-flex align-items-center gap-2 mb-2">
-                                    <span class="badge bg-info text-dark">Catálogo de 25 Detectores</span>
-                                    <small class="text-secondary font-monospace">Router Declarativo</small>
-                                </div>
-                                <p class="text-secondary small m-0">
-                                    Matriz de 25 reglas pasivas mapeadas a MITRE ATT&CK. En la interfaz SvelteKit, cada regla posee un schema estricto (<code>alert-router-config.ts</code>) con modales forenses dedicados y fallback defensivo.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
         </section>
 

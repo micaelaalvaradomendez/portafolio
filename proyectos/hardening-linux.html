@@ -294,7 +294,7 @@ flowchart LR
                     <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
                         <span class="text-light small">
                             <strong class="text-success"><i class="fas fa-chart-line me-2"></i>Métrica de Bastionado (Lynis CIS Audit):</strong>
-                            El índice de hardening aumentó de <strong>65 a 69 (+4 puntos)</strong> en la VM Debian 13, resolviendo 7 sugerencias críticas (blacklisting de protocolos, carga de reglas auditd y configuración de SSH).
+                            El índice de hardening aumentó de <strong>65 a 69 (+4 puntos)</strong> en la VM Debian 13, con 7 sugerencias menos (de 53 a 46). Son recomendaciones de mejora de Lynis, no vulnerabilidades críticas. Las 3 advertencias iniciales siguen abiertas.
                         </span>
                         <span class="pill-badge badge-green">Hardening Index: 69 / 100</span>
                     </div>
@@ -394,7 +394,7 @@ flowchart LR
                 </div>
                 <h4 class="text-light mb-3">Reducción Demostrable de Superficie de Ataque</h4>
                 <p class="text-secondary">
-                    Siguiendo la metodología PTES, se ejecutó un escaneo idéntico previo al hardening (línea base vulnerable) y posterior a la remediación defensiva. La tabla comparativa oficial refleja la efectividad del laboratorio:
+                    Siguiendo la metodología PTES, se ejecutó un escaneo idéntico previo al hardening (línea base vulnerable) y posterior a la remediación defensiva. La tabla muestra qué mejoró y qué no:
                 </p>
 
                 <div class="table-responsive mb-4">
@@ -427,15 +427,15 @@ flowchart LR
                                 <td><strong>Puerto 80/TCP (Apache)</strong></td>
                                 <td>Nmap / curl HTTP</td>
                                 <td><span class="text-warning fw-bold">open</span> · Banners y listado `/backup/`</td>
-                                <td><span class="text-success fw-bold">open</span> · Stateful + AppArmor</td>
-                                <td>Servicio legítimo publicado; worker confinado en AppArmor.</td>
+                                <td><span class="text-warning fw-bold">open</span> · Banner y listado <strong>siguen visibles</strong></td>
+                                <td>Servicio legítimo publicado con filtrado stateful. AppArmor se aplicó en la VM, no en este contenedor.</td>
                             </tr>
                             <tr>
                                 <td><strong>Escaneos Sigilosos (NULL/XMAS)</strong></td>
                                 <td>Nmap `-sN`, `-sX`, `-sF`</td>
                                 <td><span class="text-warning fw-bold">open|filtered</span> (sin logs)</td>
-                                <td><span class="text-success fw-bold">filtered</span> (log en `nflog:1`)</td>
-                                <td>Prerouting raw descarta paquetes con combinaciones de flags no conformes a RFC.</td>
+                                <td><span class="text-warning fw-bold">open|filtered</span> (descartados y con log en `nflog:1`)</td>
+                                <td>Nmap ve lo mismo antes y después, porque en ambos casos no recibe respuesta. Lo que cambia es que ahora el firewall los descarta y los registra.</td>
                             </tr>
                             <tr>
                                 <td><strong>Auditoría SSH desde WAN</strong></td>
@@ -449,17 +449,31 @@ flowchart LR
                                 <td>Lynis 3.1.6</td>
                                 <td>Índice: <strong>65</strong> (53 sugerencias)</td>
                                 <td>Índice: <strong>69</strong> (46 sugerencias)</td>
-                                <td><strong>+4 puntos</strong> en bastionado y 7 brechas críticas cerradas.</td>
+                                <td><strong>+4 puntos</strong> y 7 sugerencias menos. Las 3 advertencias no cambiaron.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Escaneo web</strong></td>
+                                <td>Nikto 2.6.1</td>
+                                <td><strong>26</strong> ítems (7 con CVE asociado)</td>
+                                <td><strong>26</strong> ítems (7 con CVE asociado)</td>
+                                <td><span class="text-warning fw-bold">Sin cambios.</span> El trabajo se concentró en la red y el sistema operativo, no en la configuración de Apache.</td>
                             </tr>
                         </tbody>
                     </table>
+                </div>
+
+                <div class="p-3 rounded-3 mb-4" style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.25);">
+                    <p class="m-0 text-light small">
+                        <strong class="text-warning"><i class="fas fa-list-check me-2"></i>Lo que quedó pendiente:</strong>
+                        en Apache falta desactivar el listado de directorios, ocultar la versión y agregar cabeceras de seguridad. El filtrado de red no corrige la configuración de un servicio que tiene que seguir publicado.
+                    </p>
                 </div>
 
                 <div class="row g-3">
                     <div class="col-md-4">
                         <div class="p-3 rounded-3 text-center" style="background: var(--bg-subtle); border: 1px solid var(--border-light);">
                             <div class="display-6 fw-bold text-success mb-1">-66%</div>
-                            <div class="text-secondary small">Superficie de red expuesta a WAN</div>
+                            <div class="text-secondary small">Puertos expuestos a WAN (de 3 a 1)</div>
                         </div>
                     </div>
                     <div class="col-md-4">
@@ -470,8 +484,8 @@ flowchart LR
                     </div>
                     <div class="col-md-4">
                         <div class="p-3 rounded-3 text-center" style="background: var(--bg-subtle); border: 1px solid var(--border-light);">
-                            <div class="display-6 fw-bold text-purple mb-1" style="color: var(--violet-primary);">CVSS 0.0</div>
-                            <div class="text-secondary small">Vectores de acceso inicial neutralizados</div>
+                            <div class="display-6 fw-bold text-purple mb-1" style="color: var(--violet-primary);">2</div>
+                            <div class="text-secondary small">Accesos iniciales cerrados desde WAN (FTP anónimo y SSH)</div>
                         </div>
                     </div>
                 </div>

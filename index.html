@@ -367,13 +367,20 @@
                             <p class="project-description">
                                 Project Manager de un equipo de 8 personas y cuatro áreas, de los requerimientos al cierre. Estimé el esfuerzo, ajusté el alcance a un MVP, planifiqué las etapas y coordiné 295 tareas con verificación independiente: 132 correcciones detectadas antes de la entrega.
                             </p>
-                            <div class="mt-auto pt-2">
+                            <div class="mt-auto pt-2 d-flex flex-column gap-2">
                                 <a href="proyectos/gestion-proyecto-centinela.html" class="btn-primary-glow w-100">
                                     <i class="fas fa-list-check me-2"></i>Ver Caso de Gestión
                                 </a>
-                                <div class="d-flex justify-content-center gap-3 mt-2 small">
-                                    <a href="docs/articulo-project-manager-era-ia.pdf" target="_blank" rel="noopener noreferrer"><i class="fas fa-newspaper me-1"></i>Mi artículo</a>
-                                    <a href="docs/centinela-documento-final.pdf" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-pdf me-1"></i>Documento final</a>
+                                <a href="https://github.com/micaelaalvaradomendez/centinela" target="_blank" rel="noopener noreferrer" class="btn-secondary-glass w-100 text-center">
+                                    <i class="fab fa-github me-2"></i>Ver repositorio de gestión
+                                </a>
+                                <div class="d-flex gap-2">
+                                    <a href="docs/articulo-project-manager-era-ia.pdf" target="_blank" rel="noopener noreferrer" class="btn-secondary-glass w-100 text-center px-2">
+                                        <i class="fas fa-newspaper me-2"></i>Artículo
+                                    </a>
+                                    <a href="docs/centinela-documento-final.pdf" target="_blank" rel="noopener noreferrer" class="btn-secondary-glass w-100 text-center px-2">
+                                        <i class="fas fa-file-pdf me-2"></i>Documento
+                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -426,7 +433,7 @@
                             <h4 class="project-title">Procesamiento Masivo Confiable contra una API Externa</h4>
                             <div class="tech-stack-label">Go · PostgreSQL · SKIP LOCKED · Outbox · Backoff con Jitter · DLQ · Idempotencia · CI</div>
                             <p class="project-description">
-                                Cola durable sobre PostgreSQL para procesar lotes masivos contra APIs externas inestables: confirmación transaccional en 22&nbsp;ms, workers concurrentes con <code>SKIP LOCKED</code>, resolución de 6 post-mortems de producción y 0 duplicados bajo 30&nbsp;% de fallas inyectadas.
+                                Cola durable sobre PostgreSQL para procesar lotes masivos contra APIs externas inestables: confirmación transaccional en 22&nbsp;ms, workers concurrentes con <code>SKIP LOCKED</code>, diseño basado en 6 incidentes reales de producción y 0 duplicados bajo 30&nbsp;% de fallas inyectadas.
                             </p>
                             <div class="mt-auto pt-2 d-flex flex-column gap-2">
                                 <a href="proyectos/cola-persistente.html" class="btn-primary-glow w-100 text-center">
@@ -487,7 +494,7 @@
                             <h4 class="project-title">Evolución de Seguridad de un Portal Público con Backoffice</h4>
                             <div class="tech-stack-label">OWASP ASVS · CSP por Hashes · Svelte · Go · PostgreSQL · Traefik · k3s</div>
                             <p class="project-description">
-                                Diagnóstico de brechas y estándar de seguridad gobernable: perfiles de sistema, evaluación fail-closed, controles por capas verificados en laboratorio y 80 pruebas adversariales con gate.
+                                Estándar de seguridad gobernable: perfiles de sistema, evaluación fail-closed, controles por capas verificados en laboratorio y 80 pruebas adversariales con gate.
                             </p>
                             <div class="mt-auto pt-2">
                                 <a href="proyectos/seguridad-portal.html" class="btn-primary-glow w-100">
@@ -507,9 +514,9 @@
                         </div>
                         <div class="project-body">
                             <h4 class="project-title">Triage Forense de Alertas & Falsos Positivos</h4>
-                            <div class="tech-stack-label">SecOps · MITRE ATT&CK · Go · PostgreSQL · Threat Intel · LAMP Hardening</div>
+                            <div class="tech-stack-label">SecOps · Triage · Ingeniería de Detección · MITRE ATT&CK · OSINT</div>
                             <p class="project-description">
-                                Clasificación y triage forense de 21 alertas sobre infraestructura web legacy: descubrimiento de una campaña multi-vector de 13 días subclasificada como fuerza bruta lenta, -88% de falsos positivos en XSS (filtro cid:), reevaluación de un reporte externo sobre PHP2Shell (CVSS 9.2) con los avisos oficiales y diseño del detector pasivo desacoplado en Go y PostgreSQL.
+                                Análisis de 21 alertas de seguridad en una plataforma web: filtré el 88&nbsp;% de los falsos positivos de XSS y descubrí una actividad no autorizada de 13 días que figuraba como simples intentos de login.
                             </p>
                             <div class="mt-auto pt-2">
                                 <a href="proyectos/triage-alertas.html" class="btn-primary-glow w-100 text-center">
@@ -531,7 +538,7 @@
                             <h4 class="project-title">Hardening Linux, Filtrado (nftables) & Pentesting Ético</h4>
                             <div class="tech-stack-label">Debian 13 · Bash · nftables · fail2ban · Suricata NIDS · AIDE FIM · auditd · AppArmor · CIS Benchmark</div>
                             <p class="project-description">
-                                Laboratorio reproducible híbrido (Docker Compose + VM Debian 13): reducción de superficie de ataque del 66% (WAN), +4 puntos en índice CIS Lynis (69/100, 7 sugerencias remediadas), filtrado stateful DROP, detección de intrusiones con Suricata (T1046, T1110), monitoreo de integridad de archivos con AIDE (SHA256), defensa activa O(1) con fail2ban y reporte formal de pentesting (PTES / CVSS 3.1).
+                                Laboratorio reproducible en Debian: reduje un 66&nbsp;% los puertos expuestos a la red externa, con filtrado de red, detección de intrusiones e informe de pentesting que muestra qué mejoró y qué quedó pendiente.
                             </p>
                             <div class="mt-auto pt-2 d-flex flex-column gap-2">
                                 <a href="proyectos/hardening-linux.html" class="btn-primary-glow w-100">

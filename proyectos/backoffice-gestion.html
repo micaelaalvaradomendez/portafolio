@@ -511,7 +511,7 @@ sequenceDiagram
                     </div>
                     <div class="code-window-body">
 <div class="fsm-comment">// Entidades Principales del Esquema Normalizado</div>
-<div>• <span class="fsm-state">USUARIO</span>           : id (PK UUID), email, password_hash, estado, created_at</div>
+<div>• <span class="fsm-state">USUARIO</span>           : id (PK UUID), idp_subject (UK, identificador del IdP), email, estado, created_at</div>
 <div>• <span class="fsm-state">ROL / PERMISO</span>     : Control de Acceso Basado en Roles (RBAC granular)</div>
 <div>• <span class="fsm-state">SOLICITUD</span>         : id (PK UUID), numero_tramite (UK), asunto, estado, usuario_iniciador_id (FK)</div>
 <div>• <span class="fsm-state">HISTORIAL_ESTADO</span>  : id (PK), solicitud_id (FK), estado_anterior, estado_nuevo, actor_id (FK), timestamp</div>

@@ -50,15 +50,12 @@
                 <span class="pill-badge badge-emerald">Dead-Letter Queue (DLQ)</span>
                 <span class="pill-badge badge-cyan">Idempotencia End-to-End</span>
                 <span class="pill-badge badge-blue">UUIDv7 (RFC 9562)</span>
-                <span class="pill-badge badge-emerald">Índices GIN JSONB</span>
-                <span class="pill-badge badge-pink">Particionamiento Range</span>
-                <span class="pill-badge badge-cyan">PostgreSQL Advisory Locks</span>
             </div>
             <h1 class="hero-title text-start mb-3" style="font-size: clamp(1.8rem, 4vw, 2.6rem);">
                 Procesamiento Masivo Confiable con Cola Persistente sobre PostgreSQL
             </h1>
             <p class="hero-subtitle text-start m-0" style="max-width: 920px;">
-                Diseño, benchmarking y post-mortems de una arquitectura de colas durables en Go y PostgreSQL para aplicar lotes masivos contra APIs externas lentas e inestables: <strong>0 duplicados</strong> bajo inyección de 30% de fallas de red, confirmación atómica en 22 ms y resolución formal de 6 incidentes reales de concurrencia y contención en producción.
+                Diseño, benchmarking y post-mortems de una arquitectura de colas durables en Go y PostgreSQL para aplicar lotes masivos contra APIs externas lentas e inestables: <strong>0 duplicados</strong> bajo inyección de 30% de fallas de red, confirmación atómica en 22 ms y un diseño basado en 6 incidentes reales que me tocó resolver en producción.
             </p>
         </div>
     </header>
@@ -251,7 +248,10 @@ stateDiagram-v2
                 </div>
                 <h4 class="text-light mb-3">La Experiencia Empírica que Justifica cada Decisión Técnica</h4>
                 <p class="text-secondary">
-                    Las garantías de resiliencia de esta cola no surgieron de suposiciones abstractas. Son el resultado directo de diagnosticar, medir y resolver <strong>6 incidentes severos de concurrencia y contención transaccional</strong> ocurridos en sistemas de backend reales:
+                    El diseño de esta cola parte de <strong>6 incidentes de concurrencia y contención</strong> que me tocó diagnosticar y resolver en backends en producción. El repositorio público es una reimplementación en un dominio neutro: no es el sistema donde ocurrieron.
+                </p>
+                <p class="text-secondary small">
+                    Cada tarjeta indica qué parte de la solución está <strong class="text-light">en el repositorio</strong> y qué parte se aplicó solo <strong class="text-light">en el sistema original</strong>. Los ADR citados son los de la tabla de la sección 5.
                 </p>
 
                 <!-- Acordeón de Incidentes -->
@@ -271,7 +271,7 @@ stateDiagram-v2
                                 <strong>Causa Raíz:</strong> En PostgreSQL, tras un fallo SQL dentro de un bloque <code>BEGIN...COMMIT</code>, la conexión queda abortada. El worker intentaba registrar el fallo usando la misma transacción rota.
                             </p>
                             <div class="p-2 rounded bg-dark border border-secondary text-info small font-monospace">
-                                <strong>Remediación (ADR-02):</strong> Fail-fast con <code>tx.Rollback()</code> inmediato. El registro del fallo y la transición a la DLQ se aíslan en una <em>transacción limpia e independiente</em>.
+                                <strong>Remediación:</strong> <code>Rollback</code> inmediato y registro del fallo en una <em>transacción nueva e independiente</em>.<br><strong>En el repositorio:</strong> sí, con un test que reproduce el error <code>25P02</code>.
                             </div>
                         </div>
                     </div>
@@ -291,7 +291,7 @@ stateDiagram-v2
                                 <strong>Causa Raíz:</strong> Validaciones de red invocadas dentro de la transacción ACID y reutilización de identificadores base que descartaba hallazgos subsiguientes.
                             </p>
                             <div class="p-2 rounded bg-dark border border-secondary text-info small font-monospace">
-                                <strong>Remediación (ADR-04):</strong> Regla de oro del Outbox (persistencia local en 22 ms) + adopción de <strong>UUIDv7 (RFC 9562)</strong> para inserciones cronológicas con localidad B-tree en PostgreSQL.
+                                <strong>Remediación:</strong> ninguna llamada de red dentro de la transacción (ADR-02) e identificadores <strong>UUIDv7 (RFC 9562)</strong> propios por evento.<br><strong>En el repositorio:</strong> sí.
                             </div>
                         </div>
                     </div>
@@ -311,7 +311,7 @@ stateDiagram-v2
                                 <strong>Causa Raíz:</strong> Un puntero devuelto como <code>nil</code> tras un fallo de red transitorio era evaluado como "0 ítems pendientes", entrando el bucle en suspensión infinita.
                             </p>
                             <div class="p-2 rounded bg-dark border border-secondary text-info small font-monospace">
-                                <strong>Remediación (ADR-03):</strong> Health checks activos cada 60 s con sondeo SQL y salida forzada (<code>os.Exit(1)</code>) para que Docker/K8s reinicie el pod limpiamente ante desincronización.
+                                <strong>Remediación:</strong> verificación periódica de dependencias y salida del proceso para que el orquestador lo reinicie.<br><strong>En el repositorio:</strong> en parte. El worker termina con <code>os.Exit(1)</code> si falla al iniciar; la verificación periódica quedó en el sistema original.
                             </div>
                         </div>
                     </div>
@@ -331,7 +331,7 @@ stateDiagram-v2
                                 <strong>Causa Raíz:</strong> Al delegar tareas a goroutines de fondo mediante canales, se instanciaba <code>context.Background()</code>, perdiendo los metadatos de autenticación del usuario.
                             </p>
                             <div class="p-2 rounded bg-dark border border-secondary text-info small font-monospace">
-                                <strong>Remediación (ADR-06):</strong> Estructuras de evento (DTO) inmutables donde el <code>Actor</code> se extrae del token validado y se graba como columna <code>NOT NULL</code> verificada por schema.
+                                <strong>Remediación:</strong> el actor sale del token validado (ADR-06), viaja en los datos del evento y se guarda en una columna <code>NOT NULL</code>.<br><strong>En el repositorio:</strong> sí.
                             </div>
                         </div>
                     </div>
@@ -351,7 +351,7 @@ stateDiagram-v2
                                 <strong>Causa Raíz:</strong> Sequential scan en <code>FOR UPDATE</code> sobre históricos finalizados y parseo repetitivo de arrays JSON en subconsultas.
                             </p>
                             <div class="p-2 rounded bg-dark border border-secondary text-info small font-monospace">
-                                <strong>Remediación (ADR-01):</strong> Índice parcial condicional en <strong>O(1)</strong> + índices GIN (<code>jsonb_path_ops</code>) para operadores <code>@></code> y reescritura con <strong>CTEs (WITH)</strong>.
+                                <strong>Remediación:</strong> índice parcial que solo incluye las filas pendientes; índices GIN y reescritura con CTE para las consultas sobre JSONB.<br><strong>En el repositorio:</strong> el índice parcial. Los índices GIN y las CTE quedaron en el sistema original.
                             </div>
                         </div>
                     </div>
@@ -371,7 +371,7 @@ stateDiagram-v2
                                 <strong>Causa Raíz:</strong> Tablas históricas masivas sin particionar y ausencia de candados distribuidos a nivel de proceso para tareas de cluster.
                             </p>
                             <div class="p-2 rounded bg-dark border border-secondary text-info small font-monospace">
-                                <strong>Remediación (ADR-07):</strong> <strong>Particionamiento Range</strong> mensual con rotación O(1) vía <code>DROP PARTITION</code> + <strong>PostgreSQL Advisory Locks</strong> (<code>pg_try_advisory_xact_lock</code>).
+                                <strong>Remediación:</strong> particionamiento mensual por rango y <em>advisory locks</em> para que una sola instancia haga el mantenimiento.<br><strong>En el repositorio:</strong> no. Se aplicó en el sistema original; la escala de esta demo no lo requiere.
                             </div>
                         </div>
                     </div>
@@ -449,7 +449,7 @@ stateDiagram-v2
                 </div>
                 <h4 class="text-light mb-3">¿Por qué PostgreSQL y no Kafka o RabbitMQ?</h4>
                 <p class="text-secondary mb-4">
-                    La pregunta habitual de arquitectura es: <em>"¿Por qué no usar un broker de mensajería dedicado?"</em>. La decisión se fundamenta en la escala real (decenas de miles de pedidos por día, lotes de hasta 300 ítems) y en la necesidad de <strong>atomicidad ACID nativa</strong> entre el modelo relacional del negocio y los eventos de la cola, evitando la coordinación distribuida de dos fuentes de verdad:
+                    La pregunta habitual de arquitectura es: <em>"¿Por qué no usar un broker de mensajería dedicado?"</em>. La decisión se fundamenta en la escala prevista (decenas de lotes por día, de hasta 300 ítems cada uno) y en la necesidad de <strong>atomicidad ACID nativa</strong> entre el modelo relacional del negocio y los eventos de la cola, evitando la coordinación distribuida de dos fuentes de verdad:
                 </p>
 
                 <div class="table-responsive">

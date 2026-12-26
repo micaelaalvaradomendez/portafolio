@@ -44,7 +44,7 @@
                 Evolución de Seguridad de un Portal Público con Backoffice
             </h1>
             <p class="hero-subtitle text-start m-0" style="max-width: 900px;">
-                De un diagnóstico de brechas a un estándar de seguridad gobernable y verificable: perfiles de sistema, evaluación fail-closed, controles por capas y pruebas adversariales.
+                Diseño de un estándar de seguridad gobernable y verificable: perfiles de sistema, evaluación fail-closed, controles por capas y pruebas adversariales.
             </p>
         </div>
     </header>
@@ -57,18 +57,18 @@
                 <div class="glass-card-header">
                     <div class="d-flex align-items-center gap-2">
                         <span class="brand-icon" style="color: var(--color-galaxy-pink);"><i class="fas fa-triangle-exclamation"></i></span>
-                        <span class="fw-bold fs-6 text-light">1. Contexto & Diagnóstico Inicial</span>
+                        <span class="fw-bold fs-6 text-light">1. Contexto & Alcance</span>
                     </div>
                 </div>
-                <h4 class="text-light mb-3">Un portal de consulta pública sin controles verificables</h4>
+                <h4 class="text-light mb-3">Cómo demostrar que un control funciona</h4>
                 <p class="text-secondary">
-                    El punto de partida era un portal institucional de consulta pública compuesto por <strong class="text-light">ocho micro-frontends</strong>, más un backoffice para administrar contenido. El análisis de brechas contra un estándar de seguridad mostró:
+                    El caso parte de un portal de consulta pública compuesto por varios micro-frontends, más un backoffice para administrar contenido. El análisis contra un estándar de seguridad se organizó en cuatro preguntas:
                 </p>
                 <ul class="feature-list text-secondary mb-4">
-                    <li><strong class="text-light">Sin Content-Security-Policy:</strong> ninguna barrera del lado del navegador ante inyección de scripts.</li>
-                    <li><strong class="text-light">Contenido enriquecido como HTML dinámico:</strong> superficie directa para XSS.</li>
-                    <li><strong class="text-light">Sin aislamiento de red ni hardening de contenedores:</strong> cualquier workload podía alcanzar a cualquier otro.</li>
-                    <li><strong class="text-light">Sin pruebas:</strong> ningún control podía demostrarse.</li>
+                    <li><strong class="text-light">Navegador:</strong> ¿qué limita el daño si alguien logra inyectar un script?</li>
+                    <li><strong class="text-light">Contenido:</strong> ¿puede el texto enriquecido convertirse en código ejecutable?</li>
+                    <li><strong class="text-light">Red y contenedores:</strong> ¿qué puede alcanzar un componente comprometido?</li>
+                    <li><strong class="text-light">Evidencia:</strong> ¿cómo se demuestra que cada control funciona?</li>
                 </ul>
                 <div class="p-3 rounded-3" style="background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25);">
                     <p class="m-0 text-light small">
@@ -249,7 +249,7 @@
                     El criterio fue verificar cada control con su efecto observable. Un YAML de NetworkPolicy no prueba aislamiento; una conexión rechazada desde un pod real, sí.
                 </p>
                 <ul class="feature-list text-secondary mb-4">
-                    <li><strong class="text-light">CSP por hashes en los ocho módulos:</strong> calculados en build desde una política común. Los módulos son estáticos, así que los hashes no requieren un servidor que emita nonces por request.</li>
+                    <li><strong class="text-light">CSP por hashes en todos los módulos:</strong> calculados en build desde una política común. Los módulos son estáticos, así que los hashes no requieren un servidor que emita nonces por request.</li>
                     <li><strong class="text-light">Contenido tipado en lugar de HTML crudo:</strong> el backoffice modela el contenido como bloques tipados y lo publica por una API de solo lectura, con pruebas contra markup y URLs hostiles.</li>
                     <li><strong class="text-light">Red verificada desde workloads:</strong> bloqueo pod a pod, al API Server y de egress, comprobando que el DNS interno siga funcionando.</li>
                     <li><strong class="text-light">Contenedores:</strong> admisión Restricted, ejecución no-root, rootfs de solo lectura, capabilities eliminadas y comparación del digest construido contra el desplegado.</li>
@@ -335,7 +335,7 @@
                 <div class="glass-card-header">
                     <div class="d-flex align-items-center gap-2">
                         <span class="brand-icon" style="color: var(--color-galaxy-pink);"><i class="fas fa-right-left"></i></span>
-                        <span class="fw-bold fs-6 text-light">6. Antes & Después</span>
+                        <span class="fw-bold fs-6 text-light">6. Riesgo, Control & Verificación</span>
                     </div>
                 </div>
                 <div class="table-responsive">
@@ -343,51 +343,30 @@
                         <thead>
                             <tr class="text-light">
                                 <th>Área</th>
-                                <th>Antes</th>
-                                <th>Después (laboratorio)</th>
+                                <th>Riesgo que se busca reducir</th>
+                                <th>Control en el laboratorio</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr><td class="text-light">Navegador</td><td>Sin CSP</td><td>CSP por hashes en los 8 módulos</td></tr>
-                            <tr><td class="text-light">Contenido</td><td>HTML dinámico</td><td>Bloques tipados vía API de solo lectura</td></tr>
-                            <tr><td class="text-light">Red</td><td>Sin aislamiento</td><td>NetworkPolicies verificadas desde pods</td></tr>
-                            <tr><td class="text-light">Contenedores</td><td>Sin hardening</td><td>PSS Restricted, no-root, digest verificado</td></tr>
-                            <tr><td class="text-light">Base de datos</td><td>Rol único</td><td>Roles DDL / runtime / lectura con pruebas negativas</td></tr>
-                            <tr><td class="text-light">Pruebas</td><td>Ninguna</td><td>80 pruebas adversariales con gate</td></tr>
-                            <tr><td class="text-light">Gobierno</td><td>Buenas prácticas sueltas</td><td>Perfiles, evaluación fail-closed y excepciones formales</td></tr>
+                            <tr><td class="text-light">Navegador</td><td>Inyección de scripts</td><td>CSP por hashes en todos los módulos</td></tr>
+                            <tr><td class="text-light">Contenido</td><td>HTML hostil en textos enriquecidos</td><td>Bloques tipados vía API de solo lectura</td></tr>
+                            <tr><td class="text-light">Red</td><td>Movimiento lateral entre componentes</td><td>NetworkPolicies verificadas desde pods</td></tr>
+                            <tr><td class="text-light">Contenedores</td><td>Escalada de privilegios</td><td>PSS Restricted, no-root, digest verificado</td></tr>
+                            <tr><td class="text-light">Base de datos</td><td>Alteración del esquema o de la auditoría</td><td>Roles DDL / runtime / lectura con pruebas negativas</td></tr>
+                            <tr><td class="text-light">Pruebas</td><td>Controles que nadie comprobó</td><td>80 pruebas adversariales con gate</td></tr>
+                            <tr><td class="text-light">Gobierno</td><td>Desvíos sin registro</td><td>Perfiles, evaluación fail-closed y excepciones formales</td></tr>
                         </tbody>
                     </table>
                 </div>
             </div>
         </section>
 
-        <!-- 7. Próximos pasos -->
-        <section class="mb-5">
-            <div class="glass-card">
-                <div class="glass-card-header">
-                    <div class="d-flex align-items-center gap-2">
-                        <span class="brand-icon" style="color: var(--color-galaxy-cyan);"><i class="fas fa-route"></i></span>
-                        <span class="fw-bold fs-6 text-light">7. Lo que el estándar todavía marca como pendiente</span>
-                    </div>
-                </div>
-                <p class="text-secondary mb-3">
-                    El mismo modelo fail-closed que valida lo hecho deja visible lo que falta. Las brechas abiertas se documentan en la hoja de ruta, no se ocultan:
-                </p>
-                <ul class="feature-list text-secondary mb-0">
-                    <li>Controles de datos: cifrado en tránsito hacia la base, cifrado de datos personales y simulacros de restauración de respaldos.</li>
-                    <li>Observabilidad: auditoría de base de datos, correlación de eventos y almacenamiento inmutable.</li>
-                    <li>Cadena de suministro: escaneo de dependencias e imágenes ejecutado en cada build.</li>
-                    <li>Pruebas en navegador de CSP y DOM-XSS en todos los módulos.</li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- 8. Confidencialidad -->
+        <!-- 7. Confidencialidad -->
         <section class="mb-5">
             <div class="confidential-callout">
                 <h6><i class="fas fa-user-shield me-2"></i>Criterio Editorial & Confidencialidad Profesional</h6>
                 <p class="small text-secondary mb-0">
-                    Este caso describe un sistema real en una <strong>versión anonimizada</strong>: no se identifican el organismo, los dominios, la infraestructura ni el estado de controles del entorno productivo. Los nombres y salidas mostrados son ilustrativos. Todo lo descrito corresponde a un escenario de laboratorio, no a una certificación de producción.
+                    Este caso describe un sistema real en una <strong>versión anonimizada</strong>: no se identifican el organismo, los dominios, la infraestructura ni qué controles tiene o le faltan al entorno productivo. Los nombres y salidas mostrados son ilustrativos. Todo lo descrito corresponde a un escenario de laboratorio, no a una certificación de producción.
                 </p>
             </div>
         </section>

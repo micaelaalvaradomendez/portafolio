@@ -223,7 +223,16 @@ a:hover {
 
 .hero-section .container {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+}
+
+.hero-content {
+  display: flex;
   flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 .status-badge, .status-pill-gov {
@@ -251,27 +260,41 @@ a:hover {
   box-shadow: 0 0 0 2px var(--mid-border);
 }
 
-/* Avatar Frame Institucional */
-.avatar-glow-container {
-  position: relative;
-  display: inline-block;
-  margin-bottom: 1.25rem;
-}
-
-.avatar-glow-ring {
-  display: none !important;
+/* Fotografía del hero: a la derecha en escritorio, avatar compacto arriba en móvil */
+.hero-photo {
+  flex: 0 0 auto;
 }
 
 .avatar-img {
-  width: 100px;
-  height: 100px;
+  display: block;
+  width: 280px;
+  height: 380px;
   border-radius: 16px;
-  border: 3px solid #ffffff;
   border: 3px solid var(--bg-surface);
   box-shadow: var(--shadow-card);
   object-fit: cover;
-  background: #ffffff;
   background: var(--bg-surface);
+}
+
+@media (max-width: 767.98px) {
+  .hero-section .container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.25rem;
+  }
+
+  .hero-content {
+    flex: none;
+  }
+
+  .hero-photo {
+    order: -1;
+  }
+
+  .avatar-img {
+    width: 100px;
+    height: 100px;
+  }
 }
 
 .hero-title {

@@ -14,7 +14,7 @@
     <meta property="og:image" content="icons/logotipo.jpeg">
 
     <!-- Preload del recurso crítico LCP -->
-    <link rel="preload" as="image" href="icons/logotipo.webp" type="image/webp">
+    <link rel="preload" as="image" href="icons/foto-hero.webp" type="image/webp">
 
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -62,42 +62,42 @@
     <!-- Hero Section Institucional -->
     <header class="hero-section">
         <div class="container">
-            <!-- Indicador de Disponibilidad -->
-            <div class="status-pill-gov">
-                <span class="status-dot-live"></span>
-                <span>Ushuaia, Tierra del Fuego · Disponible para proyectos técnicos</span>
+            <div class="hero-content">
+                <!-- Indicador de Disponibilidad -->
+                <div class="status-pill-gov">
+                    <span class="status-dot-live"></span>
+                    <span>Ushuaia, Tierra del Fuego · Disponible para proyectos técnicos</span>
+                </div>
+
+                <h1 class="hero-title">
+                    Micaela <span class="highlight">Alvarado Mendez</span>
+                </h1>
+
+                <p class="hero-subtitle">
+                    Analista Universitaria en Sistemas (UNTDF) | Análisis Funcional · Backend (Go + PostgreSQL 16) · Seguridad Aplicada
+                </p>
+
+                <div class="hero-badges">
+                    <a href="#perfil-analisis" class="pill-badge badge-purple"><i class="fas fa-sitemap me-1"></i>Análisis Funcional</a>
+                    <a href="#perfil-backend" class="pill-badge badge-blue"><i class="fas fa-server me-1"></i>Backend</a>
+                    <a href="#perfil-seguridad" class="pill-badge badge-pink"><i class="fas fa-shield-halved me-1"></i>Seguridad</a>
+                </div>
+
+                <div class="d-flex flex-wrap gap-3 pt-2">
+                    <a href="docs/CV%20-%20Micaela%20Alvarado%20Mendez.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary-glow">
+                        <i class="fas fa-file-arrow-down me-2"></i>Descargar CV Completo
+                    </a>
+                    <a href="#proyectos" class="btn-secondary-glass">
+                        <i class="fas fa-folder-open me-2"></i>Ver Casos de Estudio
+                    </a>
+                </div>
             </div>
 
-            <!-- Avatar con Marco Limpio -->
-            <div class="avatar-glow-container">
-                <picture>
-                    <source srcset="icons/logotipo.webp" type="image/webp">
-                    <img src="icons/logotipo.jpeg" alt="Fotografía de Micaela Alvarado Mendez" class="avatar-img" width="120" height="120" fetchpriority="high">
-                </picture>
-            </div>
-            
-            <h1 class="hero-title">
-                Micaela <span class="highlight">Alvarado Mendez</span>
-            </h1>
-            
-            <p class="hero-subtitle">
-                Analista Universitaria en Sistemas (UNTDF) | Análisis Funcional · Backend (Go + PostgreSQL 16) · Seguridad Aplicada
-            </p>
-            
-            <div class="hero-badges">
-                <a href="#perfil-analisis" class="pill-badge badge-purple"><i class="fas fa-sitemap me-1"></i>Análisis Funcional</a>
-                <a href="#perfil-backend" class="pill-badge badge-blue"><i class="fas fa-server me-1"></i>Backend</a>
-                <a href="#perfil-seguridad" class="pill-badge badge-pink"><i class="fas fa-shield-halved me-1"></i>Seguridad</a>
-            </div>
-
-            <div class="d-flex flex-wrap gap-3 pt-2">
-                <a href="docs/CV%20-%20Micaela%20Alvarado%20Mendez.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary-glow">
-                    <i class="fas fa-file-arrow-down me-2"></i>Descargar CV Completo
-                </a>
-                <a href="#proyectos" class="btn-secondary-glass">
-                    <i class="fas fa-folder-open me-2"></i>Ver Casos de Estudio
-                </a>
-            </div>
+            <!-- Fotografía -->
+            <picture class="hero-photo">
+                <source srcset="icons/foto-hero.webp" type="image/webp">
+                <img src="icons/logotipo.jpeg" alt="Fotografía de Micaela Alvarado Mendez" class="avatar-img" width="713" height="976" fetchpriority="high">
+            </picture>
         </div>
     </header>
 

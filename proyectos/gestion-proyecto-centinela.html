@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caso de Estudio: Project Management de El Centinela | Micaela Alvarado Mendez</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome 6.4.0 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts: Inter, Space Grotesk & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Cosmic Glassmorphism Stylesheet (Ruta relativa) -->
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        .plan { text-align: left; }
+        .plan-row { display: grid; grid-template-columns: 17rem 1fr 7.5rem; gap: 1rem; align-items: center; padding: 0.4rem 0; font-size: 0.88rem; }
+        .plan-name { color: var(--text-heading); font-weight: 500; }
+        .plan-date { color: var(--text-muted); white-space: nowrap; text-align: right; }
+        .plan-track { position: relative; height: 14px; border-radius: 7px; background: var(--bg-subtle); }
+        .plan-bar { position: absolute; top: 0; bottom: 0; border-radius: 7px; }
+        .plan-v { background: var(--violet-primary); }
+        .plan-m { background: var(--mid-primary); }
+        .plan-r { background: var(--rose-primary); }
+        @media (max-width: 767px) {
+            .plan-row { grid-template-columns: 1fr auto; gap: 0.3rem 0.75rem; }
+            .plan-track { grid-column: 1 / -1; grid-row: 2; }
+            .diagram-box { overflow-x: auto; }
+            .diagram-box .mermaid { min-width: 820px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación Institucional Limpia -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <span class="brand-icon"><i class="fas fa-terminal"></i></span>
+                <span>Micaela Alvarado Mendez</span>
+            </a>
+            <div class="ms-auto d-flex align-items-center gap-2">
+                <a href="../index.html" class="btn-secondary-glass py-2 px-3">
+                    <i class="fas fa-arrow-left me-2"></i>Volver al Portafolio
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header del Caso de Estudio -->
+    <header class="case-study-hero">
+        <div class="container">
+            <div class="mb-3">
+                <a href="../index.html" class="btn-secondary-glass py-1 px-3" style="font-size: 0.85rem;">
+                    <i class="fas fa-chevron-left me-2"></i>Portada / Proyectos
+                </a>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <span class="pill-badge badge-purple">Project Management</span>
+                <span class="pill-badge badge-blue">QA &amp; Verificación</span>
+                <span class="pill-badge badge-pink">Proyecto académico · UNTDF</span>
+            </div>
+            <h1 class="hero-title text-start mb-3" style="font-size: clamp(1.8rem, 4vw, 2.6rem);">
+                El Centinela: Gestión de un Proyecto de Software Basada en Evidencia
+            </h1>
+            <p class="hero-subtitle text-start m-0" style="max-width: 900px;">
+                Dirección de un equipo de 8 personas que construyó un panel web para operar máquinas virtuales y contenedores sobre Proxmox VE. Una tarea no se cerraba porque el tablero dijera "completada", sino cuando pasaba una verificación independiente.
+            </p>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+                <a href="../docs/centinela-documento-final.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary-glow"><i class="fas fa-file-pdf me-2"></i>Documento final</a>
+                <a href="../docs/articulo-project-manager-era-ia.pdf" target="_blank" rel="noopener noreferrer" class="btn-secondary-glass"><i class="fas fa-newspaper me-2"></i>Mi artículo sobre PM e IA</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container my-4">
+
+        <section class="mb-5">
+            <div class="glass-card">
+                <div class="glass-card-header">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="brand-icon"><i class="fas fa-bullseye"></i></span>
+                        <span class="fw-bold fs-6 text-light">1. Contexto &amp; Mi Rol</span>
+                    </div>
+                </div>
+                <h4 class="text-light mb-3">Ocho personas, cuatro áreas y dedicación parcial</h4>
+                <p class="text-secondary">El Centinela se desarrolló en Ingeniería de Software III (Universidad Nacional de Tierra del Fuego) entre agosto y noviembre de 2026. Permite operar un servidor de virtualización sin exponer su consola nativa: inventario, encendido y apagado, creación de instancias, métricas, snapshots, permisos y auditoría.</p>
+                <p class="text-secondary">Fui <strong class="text-light">Project Manager y responsable de QA</strong>. Conduje el proyecto de punta a punta, desde los requerimientos hasta el cierre. El código del producto es del equipo de backend, frontend e infraestructura.</p>
+                <div class="row g-3 my-2">
+                    <div class="col-md-3 col-6">
+                        <div class="p-3 rounded-3 text-center h-100" style="background: var(--bg-subtle); border: 1px solid var(--border-light);">
+                            <div class="fs-2 fw-bold mb-1" style="color: var(--violet-primary);">295</div>
+                            <div class="text-secondary small">tareas en el tablero</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="p-3 rounded-3 text-center h-100" style="background: var(--bg-subtle); border: 1px solid var(--border-light);">
+                            <div class="fs-2 fw-bold mb-1" style="color: var(--violet-primary);">132</div>
+                            <div class="text-secondary small">correcciones surgidas de la verificación</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="p-3 rounded-3 text-center h-100" style="background: var(--bg-subtle); border: 1px solid var(--border-light);">
+                            <div class="fs-2 fw-bold mb-1" style="color: var(--violet-primary);">17</div>
+                            <div class="text-secondary small">cortes de verificación</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="p-3 rounded-3 text-center h-100" style="background: var(--bg-subtle); border: 1px solid var(--border-light);">
+                            <div class="fs-2 fw-bold mb-1" style="color: var(--violet-primary);">52</div>
+                            <div class="text-secondary small">archivos de prueba en el arnés independiente</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="mb-5" id="rol-pm">
+            <div class="glass-card">
+                <div class="glass-card-header">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="brand-icon"><i class="fas fa-user-tie"></i></span>
+                        <span class="fw-bold fs-6 text-light">2. Mi Trabajo como Project Manager</span>
+                    </div>
+                </div>
+                <h4 class="text-light mb-3">Qué gestioné, de la definición al cierre</h4>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="mockup-preview-card">
+                            <h6><i class="fas fa-clipboard-list"></i>Alcance y requerimientos</h6>
+                            <p class="small text-secondary mb-0">Definí los requerimientos y los 12 casos de uso, y los mantuve al día durante todo el desarrollo. Al cierre comprobé su cumplimiento contra el código real.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="mockup-preview-card">
+                            <h6><i class="fas fa-calendar-days"></i>Planificación</h6>
+                            <p class="small text-secondary mb-0">Estimé el esfuerzo, armé el cronograma con hitos y camino crítico, y dividí el trabajo en tareas de hasta 2,5 horas con criterio de cierre.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="mockup-preview-card">
+                            <h6><i class="fas fa-people-group"></i>Coordinación del equipo</h6>
+                            <p class="small text-secondary mb-0">Configuré ClickUp con listas por área, Kanban y Gantt, cargué el backlog inicial y definí las normas de trabajo con Git para las cuatro áreas.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="mockup-preview-card">
+                            <h6><i class="fas fa-gauge-high"></i>Seguimiento y control</h6>
+                            <p class="small text-secondary mb-0">Hice cortes periódicos e informes de evolución. Crucé las tareas con los 1.066 commits para saber quién hacía realmente cada trabajo y repartir mejor la carga.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="mockup-preview-card">
+                            <h6><i class="fas fa-shield-halved"></i>Calidad y riesgos</h6>
+                            <p class="small text-secondary mb-0">Escribí por adelantado las pruebas de aceptación de cada etapa, hice dos auditorías de seguridad y seguí cada corrección desde su causa hasta el cierre.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="mockup-preview-card">
+                            <h6><i class="fas fa-book"></i>Documentación y cierre</h6>
+                            <p class="small text-secondary mb-0">Redacté la documentación final, reconstruí la dedicación real del equipo y dejé registradas las lecciones para el próximo proyecto.</p>
+                        </div>
+                    </div>
+                </div>
+                <h5 class="text-light mb-3">Decisiones que marcaron el proyecto</h5>
+                <div class="table-responsive">
+                    <table class="table analysis-table mb-3">
+                        <thead><tr><th>Situación</th><th>Decisión</th><th>Resultado</th></tr></thead>
+                        <tbody>
+                            <tr><td>El esfuerzo estimado superaba por mucho las horas disponibles</td><td>Recortar a un MVP y dejar por escrito qué quedaba afuera</td><td>Se entregó el alcance acordado</td></tr>
+                            <tr><td>Frontend, backend e infraestructura dependían entre sí y de un único servidor</td><td>Acordar los contratos primero y trabajar contra un simulador</td><td>Las áreas avanzaron en paralelo</td></tr>
+                            <tr><td>Lo marcado como completo no siempre funcionaba</td><td>Pedir una verificación independiente para dar por cerrada una tarea</td><td>132 correcciones detectadas antes de la entrega</td></tr>
+                            <tr><td>El servidor final usaba otra versión de Proxmox</td><td>Planificar una etapa propia de adaptación, compatible con ambas versiones</td><td>El sistema se validó en el servidor final</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="small mb-0"><a href="../docs/centinela-documento-final.pdf#page=92" target="_blank" rel="noopener noreferrer">Mi rol detallado en el documento final (p. 92)</a></p>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <div class="glass-card">
+                <div class="glass-card-header">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="brand-icon"><i class="fas fa-scale-balanced"></i></span>
+                        <span class="fw-bold fs-6 text-light">3. Estimación &amp; Alcance</span>
+                    </div>
+                </div>
+                <h4 class="text-light mb-3">El esfuerzo teórico era más de cuatro veces la capacidad del equipo</h4>
+                <p class="text-secondary">Estimé el esfuerzo por Puntos de Caso de Uso y lo comparé con las horas que cada integrante había declarado al empezar:</p>
+                <div class="table-responsive">
+                    <table class="table analysis-table mb-3">
+                        <thead><tr><th>Dato</th><th>Valor</th><th>De dónde sale</th></tr></thead>
+                        <tbody>
+                            <tr><td>Tamaño estimado</td><td>132,6 UCP</td><td>114 puntos sin ajustar × 1,135 (complejidad técnica) × 1,025 (factor ambiental)</td></tr>
+                            <tr><td>Esfuerzo teórico</td><td>≈ 2.918 horas-hombre</td><td>22 horas por UCP, valor propio de equipos en formación</td></tr>
+                            <tr><td>Capacidad declarada</td><td>672 horas-hombre</td><td>48 horas semanales del equipo durante 14 semanas</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-secondary">Con esa brecha, el plan completo no era viable. La decisión fue <strong class="text-light">recortar alcance y no calidad</strong>: definimos un producto mínimo viable.</p>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="mockup-preview-card">
+                            <h6><i class="fas fa-check"></i>Adentro</h6>
+                            <p class="small text-secondary mb-0">Autenticación con segundo factor, estado del servidor, inventario, control de energía, creación de instancias, métricas, snapshots, auditoría y alertas.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mockup-preview-card">
+                            <h6><i class="fas fa-xmark"></i>Afuera, por decisión escrita</h6>
+                            <p class="small text-secondary mb-0">Varias organizaciones, varios servidores, consola web interactiva y exportación de auditoría a PDF.</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="small mt-3 mb-0"><a href="../docs/centinela-documento-final.pdf#page=12" target="_blank" rel="noopener noreferrer">Capacidad y estimación en el documento final (p. 12)</a></p>
+
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <div class="glass-card">
+                <div class="glass-card-header">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="brand-icon"><i class="fas fa-timeline"></i></span>
+                        <span class="fw-bold fs-6 text-light">4. Planificación</span>
+                    </div>
+                </div>
+                <h4 class="text-light mb-3">Etapas que se superponen sin bloquearse</h4>
+                <p class="text-secondary">El trabajo se dividió en una fase base, tres etapas y una adaptación a la versión del servidor final. Entre etapas hubo <strong class="text-light">bloques puente</strong>: contratos, simuladores y preparación de lo siguiente mientras se cerraba lo anterior.</p>
+                <div class="diagram-box my-4 plan" role="list" aria-label="Cronograma del proyecto por etapas">
+                    <div class="plan-row" role="listitem">
+                        <span class="plan-name">Definición y montaje del servidor</span>
+                        <span class="plan-track" aria-hidden="true"><span class="plan-bar plan-v" style="left: 0.0%; width: 42.6%;"></span></span>
+                        <span class="plan-date">05/08 – 14/09</span>
+                    </div>
+                    <div class="plan-row" role="listitem">
+                        <span class="plan-name">Fase base: identidad y seguridad</span>
+                        <span class="plan-track" aria-hidden="true"><span class="plan-bar plan-m" style="left: 41.5%; width: 21.3%;"></span></span>
+                        <span class="plan-date">13/09 – 03/10</span>
+                    </div>
+                    <div class="plan-row" role="listitem">
+                        <span class="plan-name">Etapa 1: visibilidad y control (MVP)</span>
+                        <span class="plan-track" aria-hidden="true"><span class="plan-bar plan-m" style="left: 60.6%; width: 19.1%;"></span></span>
+                        <span class="plan-date">01/10 – 19/10</span>
+                    </div>
+                    <div class="plan-row" role="listitem">
+                        <span class="plan-name">Etapa 2: métricas y creación</span>
+                        <span class="plan-track" aria-hidden="true"><span class="plan-bar plan-m" style="left: 74.5%; width: 13.8%;"></span></span>
+                        <span class="plan-date">14/10 – 27/10</span>
+                    </div>
+                    <div class="plan-row" role="listitem">
+                        <span class="plan-name">Correcciones de seguridad</span>
+                        <span class="plan-track" aria-hidden="true"><span class="plan-bar plan-r" style="left: 79.8%; width: 5.3%;"></span></span>
+                        <span class="plan-date">19/10 – 24/10</span>
+                    </div>
+                    <div class="plan-row" role="listitem">
+                        <span class="plan-name">Etapa 3: snapshots, auditoría y alertas</span>
+                        <span class="plan-track" aria-hidden="true"><span class="plan-bar plan-m" style="left: 83.0%; width: 17.0%;"></span></span>
+                        <span class="plan-date">22/10 – 07/11</span>
+                    </div>
+                    <div class="plan-row" role="listitem">
+                        <span class="plan-name">Adaptación a Proxmox VE 8.4</span>
+                        <span class="plan-track" aria-hidden="true"><span class="plan-bar plan-v" style="left: 88.3%; width: 10.6%;"></span></span>
+                        <span class="plan-date">27/10 – 06/11</span>
+                    </div>
+                    <div class="plan-row" role="listitem">
+                        <span class="plan-name">Correcciones finales</span>
+                        <span class="plan-track" aria-hidden="true"><span class="plan-bar plan-r" style="left: 94.7%; width: 3.2%;"></span></span>
+                        <span class="plan-date">02/11 – 05/11</span>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="mockup-preview-card">
+                            <h6><i class="fas fa-list-check"></i>Tareas de 0,5 a 2,5 horas</h6>
+                            <p class="small text-secondary mb-0">Cada una con dependencias, archivos a tocar y criterio de aceptación comprobable. Una tarea corta se verifica y se reasigna con facilidad.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="mockup-preview-card">
+                            <h6><i class="fas fa-file-contract"></i>Contratos antes que código</h6>
+                            <p class="small text-secondary mb-0">Datos, endpoints y errores se acordaban antes de cada etapa. Con un simulador de Proxmox, frontend y backend avanzaban sin depender del servidor físico.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="mockup-preview-card">
+                            <h6><i class="fas fa-route"></i>Camino crítico</h6>
+                            <p class="small text-secondary mb-0">Análisis PERT/CPM con 11 actividades sin holgura, desde el acceso a la infraestructura hasta el despliegue final, para saber qué atraso movía la fecha.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <div class="glass-card">
+                <div class="glass-card-header">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="brand-icon"><i class="fas fa-rotate"></i></span>
+                        <span class="fw-bold fs-6 text-light">5. Circuito de Verificación</span>
+                    </div>
+                </div>
+                <h4 class="text-light mb-3">El tablero informa; la prueba decide</h4>
+                <p class="text-secondary">Las pruebas de aceptación vivían en un repositorio aparte, fuera del alcance de quienes escribían el código. Ese repositorio fijaba el commit exacto de cada componente y solo avanzaba a una combinación verificada.</p>
+                <div class="diagram-box my-4">
+<pre class="mermaid">
+flowchart LR
+    A["Tarea con criterio<br/>de aceptación"] --> B["Desarrollo<br/>en cada repositorio"]
+    B --> C["Declarada<br/>completa"]
+    C --> D["Corte de verificación<br/>sobre un commit exacto"]
+    D --> E{"Dictamen"}
+    E -->|"Cumple"| F["Terminada, con<br/>commit certificado"]
+    E -->|"Avance con defecto"| G["Se promueve con advertencia<br/>y se abre una corrección"]
+    E -->|"No cumple"| H["Sigue en curso, con<br/>la causa exacta"]
+    G --> B
+    H --> B
+</pre>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="mockup-preview-card">
+                            <h6><i class="fas fa-server"></i>Entorno completo</h6>
+                            <p class="small text-secondary mb-0">Nueve contenedores, incluidos un simulador de Proxmox y servicios que imitan caídas y demoras. Las pruebas recorren el ingreso real, sin saltear el segundo factor.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="mockup-preview-card">
+                            <h6><i class="fas fa-vial"></i>Pruebas que también se prueban</h6>
+                            <p class="small text-secondary mb-0">Se introdujeron 13 defectos a propósito en la implementación de referencia del frontend. Cada uno hizo fallar la prueba diseñada para detectarlo.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="mockup-preview-card">
+                            <h6><i class="fas fa-user-shield"></i>Seguridad dentro del proceso</h6>
+                            <p class="small text-secondary mb-0">Dos auditorías de código derivaron en 21 correcciones de seguridad, resueltas antes de la entrega.</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="small mt-3 mb-0"><a href="../docs/centinela-documento-final.pdf#page=77" target="_blank" rel="noopener noreferrer">Estrategia de calidad en el documento final (p. 77)</a></p>
+
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <div class="glass-card">
+                <div class="glass-card-header">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="brand-icon"><i class="fas fa-magnifying-glass"></i></span>
+                        <span class="fw-bold fs-6 text-light">6. Lo que el Tablero no Mostraba</span>
+                    </div>
+                </div>
+                <h4 class="text-light mb-3">Cuatro hallazgos y qué se hizo con cada uno</h4>
+                <div class="table-responsive">
+                    <table class="table analysis-table mb-3">
+                        <thead><tr><th>Qué parecía</th><th>Qué pasaba</th><th>Qué se hizo</th></tr></thead>
+                        <tbody>
+                            <tr><td>El backend ocultó un identificador interno y su cambio funcionaba</td><td>El frontend seguía leyendo el campo anterior: encender, apagar o crear fallaba en pantalla aunque se ejecutara en el servidor</td><td>Corrección del contrato y prueba conjunta de ambos componentes</td></tr>
+                            <tr><td>El sistema arrancaba bien en los entornos habituales</td><td>Fallaba con una base de datos vacía por el orden de las migraciones</td><td>Corrección y prueba obligatoria de arranque desde cero</td></tr>
+                            <tr><td>La pantalla ofrecía permisos por acción y las pruebas aisladas pasaban</td><td>El backend no tenía ese nivel de detalle: la interfaz prometía un control inexistente</td><td>Detectado en la revisión integral y registrado como corrección</td></tr>
+                            <tr><td>Una prueba fallaba, así que el código parecía estar mal</td><td>El código era correcto y la prueba exigía una forma de escribirlo</td><td>Se reescribió la prueba para evaluar el comportamiento</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-secondary mb-0">El último caso importa tanto como los otros: una prueba en rojo es una señal, no un veredicto. Alguien tiene que interpretar si falla el producto, la prueba o el entorno.</p>
+
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <div class="glass-card">
+                <div class="glass-card-header">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="brand-icon"><i class="fas fa-people-arrows"></i></span>
+                        <span class="fw-bold fs-6 text-light">7. Un Riesgo que se Materializó</span>
+                    </div>
+                </div>
+                <h4 class="text-light mb-3">Backend avanzó más rápido que frontend</h4>
+                <p class="text-secondary">El informe de evolución del 15/10 puso números a algo que se intuía: backend ya implementaba la Etapa 2 mientras frontend estabilizaba la Etapa 1.</p>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="mockup-preview-card">
+                            <h6><i class="fas fa-chart-line"></i>Medir</h6>
+                            <p class="small text-secondary mb-0">Comparé tareas, pruebas y commits por área. El cruce también mostró que parte del trabajo lo hacía alguien distinto de la persona asignada.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="mockup-preview-card">
+                            <h6><i class="fas fa-shuffle"></i>Decidir</h6>
+                            <p class="small text-secondary mb-0">Dos integrantes de infraestructura pasaron a colaborar en backend y frontend. Los bloques puente evitaron que un área frenara a la otra.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="mockup-preview-card">
+                            <h6><i class="fas fa-flag-checkered"></i>Resultado</h6>
+                            <p class="small text-secondary mb-0">La suite de frontend pasó de 95 a 152 pruebas aprobadas en 9 días, sin mover las fechas de los hitos.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <div class="glass-card">
+                <div class="glass-card-header">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="brand-icon"><i class="fas fa-diagram-next"></i></span>
+                        <span class="fw-bold fs-6 text-light">8. De la Experiencia a una Metodología</span>
+                    </div>
+                </div>
+                <h4 class="text-light mb-3">Qué conservé y qué cambiaría</h4>
+                <p class="text-secondary">Al terminar escribí una metodología propia, independiente de la tecnología, para reutilizar en otros proyectos. Mantiene lo que funcionó y corrige lo que no:</p>
+                <div class="table-responsive">
+                    <table class="table analysis-table mb-3">
+                        <thead><tr><th>Qué pasó en El Centinela</th><th>Regla que quedó</th></tr></thead>
+                        <tbody>
+                            <tr><td>Había tareas declaradas completas que no cumplían</td><td><strong class="text-light">Terminado es lo que se verificó.</strong> Declarar una tarea inicia la verificación, no la cierra</td></tr>
+                            <tr><td>Algunos avances se promovían con advertencia</td><td>Sin cierres parciales: lo que falta se separa en otra tarea y queda constancia</td></tr>
+                            <tr><td>Las horas reales se reconstruyeron al final y en parte se estimaron</td><td>Se registran desde el primer día, incluidas gestión, integración y estudio</td></tr>
+                            <tr><td>El servidor final tenía otra versión de Proxmox</td><td>El entorno final se releva antes de diseñar y cada etapa se valida en uno equivalente</td></tr>
+                            <tr><td>Reglas correctas en papel chocaron con el hipervisor real</td><td>Las reglas del dominio se validan con el sistema real, incluidos los estados poco frecuentes</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="diagram-box my-4">
+<pre class="mermaid">
+flowchart LR
+    A["1. Definición"] --> B["2. Planificación<br/>por etapas"] --> C["3. Desarrollo<br/>en local"] --> D["4. Verificación<br/>de tareas"] --> E["5. Cierre<br/>de etapa"] --> F["6. Servidor<br/>de desarrollo"] --> G["7. Cierre<br/>del sistema"]
+    D -->|"No cumple"| C
+    E -->|"Quedan etapas"| B
+</pre>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5" id="articulo">
+            <div class="glass-card">
+                <div class="glass-card-header">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="brand-icon"><i class="fas fa-newspaper"></i></span>
+                        <span class="fw-bold fs-6 text-light">9. Artículo</span>
+                    </div>
+                </div>
+                <h4 class="text-light mb-3">El Project Manager en la Era de la IA: De Administrador a Estratega</h4>
+                <p class="text-secondary">En la misma materia escribí un artículo sobre cómo cambia el rol cuando la inteligencia artificial asume parte del trabajo administrativo. Mi postura: <strong class="text-light">la IA puede detectar, resumir y proponer, pero priorizar y hacerse cargo de las consecuencias sigue siendo trabajo humano</strong>.</p>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="mockup-preview-card">
+                            <h6><i class="fas fa-file-lines"></i>Contexto antes que instrucciones</h6>
+                            <p class="small text-secondary mb-0">Un pedido con reglas de negocio, contratos y restricciones da un resultado que se valida; uno genérico hay que rehacerlo.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="mockup-preview-card">
+                            <h6><i class="fas fa-code-branch"></i>Del tablero al código</h6>
+                            <p class="small text-secondary mb-0">Propone controles automáticos sobre cada cambio que terminan siempre en la decisión de una persona. El Centinela aparece como caso ilustrativo.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="mockup-preview-card">
+                            <h6><i class="fas fa-triangle-exclamation"></i>Tensiones que no desaparecen</h6>
+                            <p class="small text-secondary mb-0">Velocidad y criterio, automatización y autoría, eficiencia y deuda técnica: se gestionan, no se resuelven una sola vez.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4"><a href="../docs/articulo-project-manager-era-ia.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary-glow"><i class="fas fa-file-pdf me-2"></i>Leer el artículo (PDF, 9 páginas)</a></div>
+
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <div class="glass-card">
+                <div class="glass-card-header">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="brand-icon"><i class="fas fa-clipboard-check"></i></span>
+                        <span class="fw-bold fs-6 text-light">10. Resultado &amp; Límites</span>
+                    </div>
+                </div>
+                <h4 class="text-light mb-3">Qué se entregó y qué no demuestra este caso</h4>
+                <p class="text-secondary">El equipo entregó el MVP definido, validado sobre un servidor físico con Proxmox VE 8.4.21. La dedicación registrada fue de 576 horas-hombre, el 86 % de la capacidad declarada.</p>
+                <ul class="feature-list text-secondary mb-4">
+                    <li><strong class="text-light">Las horas son aproximadas.</strong> Parte se reconstruyó a partir de estimaciones y commits, y quedó afuera trabajo que no tenía tarea asociada.</li>
+                    <li><strong class="text-light">No hubo revisión de código obligatoria entre pares.</strong> El control común fue la verificación independiente, que no la reemplaza del todo.</li>
+                    <li><strong class="text-light">Es un solo proyecto, y académico.</strong> Muestra cómo trabajo, no que el método funcione en cualquier contexto.</li>
+                </ul>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="../docs/centinela-documento-final.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary-glow"><i class="fas fa-file-pdf me-2"></i>Documento final (PDF, 98 páginas)</a>
+                    <a href="../docs/centinela-documento-final.pdf#page=8" target="_blank" rel="noopener noreferrer" class="btn-secondary-glass">Ir al plan de trabajo (p. 8)</a>
+                    <a href="../docs/centinela-documento-final.pdf#page=97" target="_blank" rel="noopener noreferrer" class="btn-secondary-glass">Ir a las lecciones aprendidas (p. 97)</a>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <div class="confidential-callout">
+                <h6><i class="fas fa-users me-2"></i>Trabajo en equipo</h6>
+                <p class="small text-secondary mb-0">
+                    El Centinela es un trabajo grupal. Los ocho integrantes, su rol y sus aportes están detallados en el documento final.
+                </p>
+            </div>
+        </section>
+
+        <!-- Botón de retorno al pie -->
+        <div class="text-center my-5">
+            <a href="../index.html" class="btn-primary-glow">
+                <i class="fas fa-arrow-left me-2"></i>Volver a la Portada del Portafolio
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p class="mb-0">
+                <i class="fas fa-shield-halved me-2" style="color: var(--color-galaxy-purple);"></i>
+                Micaela Alvarado Mendez · Analista Universitaria en Sistemas · 2026
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({
+            startOnLoad: true,
+            securityLevel: 'strict',
+            theme: 'default',
+            themeVariables: {
+                background: '#ffffff',
+                primaryColor: '#f5f3ff',
+                primaryTextColor: '#0f172a',
+                primaryBorderColor: '#7c3aed',
+                lineColor: '#b829ac',
+                clusterBkg: '#f8fafc',
+                clusterBorder: '#cbd5e1',
+                fontFamily: 'Inter, sans-serif',
+                textColor: '#0f172a',
+                actorTextColor: '#0f172a',
+                signalColor: '#b829ac',
+                signalTextColor: '#0f172a',
+                labelBoxBkgColor: '#ffffff',
+                labelTextColor: '#0f172a',
+                loopTextColor: '#0f172a',
+                noteBkgColor: '#fdf4ff',
+                noteTextColor: '#701a75',
+                noteBorderColor: '#f5d0fe'
+            }
+        });
+    </script>
+</body>
+</html>
